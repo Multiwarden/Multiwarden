@@ -19,6 +19,13 @@ An option to hide Bitwarden's Premium upgrade badges, banners and spotlights.
 Hides `app-premium-badge`, `billing-premium-upgrade-nudge` and anything marked
 `data-multiwarden-premium` (`popup/multiwarden-popup-settings.ts`).
 
+### Android
+
+`MultiwardenPremiumStateManager` wraps Bitwarden's `PremiumStateManager`: the vault's "Upgrade to
+Premium" card, the "Upgraded to Premium" card and the Plan row in Settings are not offered. A
+"needs attention" card about an existing subscription still shows
+([android#23](https://github.com/multiwarden/android/pull/23)).
+
 ### Desktop
 
 Same CSS as the extension, shared in `libs/angular/src/multiwarden/multiwarden-premium-notices.ts`.

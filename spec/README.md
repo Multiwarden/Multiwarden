@@ -28,6 +28,12 @@ against the same description. This folder is that description.
 | [`multiwarden-settings`](features/multiwarden-settings.md)     | Multiwarden's own settings page                |
 | [`hide-premium-notices`](features/hide-premium-notices.md)     | Option to hide Premium upgrade notices         |
 | [`side-by-side-install`](features/side-by-side-install.md)     | Installs next to the official Bitwarden app    |
+| [`vault-health`](features/vault-health.md)                     | Vault health reports for every account         |
+| [`folder-shortcuts`](features/folder-shortcuts.md)             | One-click folder chips above the vault list    |
+| [`item-sort`](features/item-sort.md)                           | Sorting the vault list by date or name         |
+| [`vault-tidy`](features/vault-tidy.md)                         | Merging duplicates, finding old passwords      |
+| [`wildcard-domains`](features/wildcard-domains.md)             | Wildcards in blocked and excluded site lists   |
+| [`compact-layout`](features/compact-layout.md)                 | A denser layout option                         |
 
 The ID is the file name. It never changes once a feature has shipped somewhere, because issues,
 pull requests and release notes refer to it.
