@@ -23,7 +23,7 @@ summary people read.
 | [One-click folders](features/folder-shortcuts.md)                          | ✅ 2026.11.0.6    | 📋                                                              | ➖                                                                   | 📋  |
 | [Sorting the vault list](features/item-sort.md)                            | ✅ 2026.11.0.6    | 📋                                                              | ➖                                                                   | 📋  |
 | [Tidy up vault](features/vault-tidy.md)                                    | ✅ 2026.11.0.6    | 📋                                                              | 📋                                                                   | 📋  |
-| [Wildcard site lists](features/wildcard-domains.md)                        | ✅ 2026.11.0.6    | 📋                                                              | ➖                                                                   | 📋  |
+| [Wildcard site lists](features/wildcard-domains.md)                        | ✅ 2026.11.0.6    | 🚧 [android#23](https://github.com/multiwarden/android/pull/23) | ➖                                                                   | 📋  |
 | [Compact layout](features/compact-layout.md)                               | ➖                | ➖                                                              | ✅ 2026.11.0.6                                                       | ➖  |
 
 The extension column covers Chrome, Edge, Opera, Vivaldi, Brave and Firefox; Safari has an

@@ -25,7 +25,9 @@ Lists of sites where Multiwarden should not autofill or offer to save accept wil
 
 ### Android
 
-Settings → Autofill → Block autofill (URIs and app URIs).
+Settings → Autofill → Block autofill: website entries match subdomains on http and https alike,
+and `*` works in hosts and package names (`androidapp://com.example.*`). An entry with a path
+still matches exactly ([android#23](https://github.com/multiwarden/android/pull/23)).
 
 ### Desktop
 
