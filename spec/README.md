@@ -28,6 +28,12 @@ against the same description. This folder is that description.
 | [`multiwarden-settings`](features/multiwarden-settings.md)     | Multiwarden's own settings page                |
 | [`hide-premium-notices`](features/hide-premium-notices.md)     | Option to hide Premium upgrade notices         |
 | [`side-by-side-install`](features/side-by-side-install.md)     | Installs next to the official Bitwarden app    |
+| [`vault-health`](features/vault-health.md)                     | Vault health reports for every account         |
+| [`folder-shortcuts`](features/folder-shortcuts.md)             | One-click folder chips above the vault list    |
+| [`item-sort`](features/item-sort.md)                           | Sorting the vault list by date or name         |
+| [`vault-tidy`](features/vault-tidy.md)                         | Merging duplicates, finding old passwords      |
+| [`wildcard-domains`](features/wildcard-domains.md)             | Wildcards in blocked and excluded site lists   |
+| [`compact-layout`](features/compact-layout.md)                 | A denser layout option                         |
 
 The ID is the file name. It never changes once a feature has shipped somewhere, because issues,
 pull requests and release notes refer to it.
@@ -39,3 +45,21 @@ as rules ("an update goes to the login's own account"), not as code: the code di
 platform. Platform-specific details go under **Platform notes**. When a platform finds a rule
 that can't work there, change the page in the same pull request that adds the platform note, so
 the page stays the single description.
+
+## Same names, text and translations everywhere
+
+A feature should read the same on every platform, not only behave the same.
+
+1. **Names.** What the user sees is named as on its feature page (for example **Combined**, not
+   "All accounts"). A new name goes on the feature page first.
+2. **English text.** A string shared between platforms uses the browser extension's English text.
+   The extension's message key is the reference: the desktop app uses the same key, and Android
+   names it in a comment above its own string resource.
+3. **Translations.** Shared strings are translated once, in multiwarden/clients
+   `multiwarden/locales/`. The extension and desktop app merge them in at build time; Android
+   imports them with `multiwarden/scripts/import-translations.mjs`. Platform-only strings are
+   translated in that platform (`multiwarden/locales-desktop/` for the desktop app,
+   `values-*/strings_multiwarden.xml` for Android).
+4. **Settings.** Multiwarden's options live on one **Multiwarden** page in Settings, with the
+   same sections (Accounts, Interface, Vault, About Multiwarden), the same option names and the
+   same defaults ([multiwarden-settings](features/multiwarden-settings.md)).

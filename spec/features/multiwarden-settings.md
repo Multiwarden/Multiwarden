@@ -14,6 +14,9 @@ running.
    - Remember the save account per site (on) — [`save-account-picker`](save-account-picker.md)
    - Autofill on page load account (Remembered) — [`page-load-account`](page-load-account.md)
    - Hide Premium notices (off) — [`hide-premium-notices`](hide-premium-notices.md)
+   - Folder shortcuts (on) — [`folder-shortcuts`](folder-shortcuts.md)
+   - Compact layout (off) — [`compact-layout`](compact-layout.md)
+   - Tidy up vault (a link to the page) — [`vault-tidy`](vault-tidy.md)
 3. An About section shows the Multiwarden version, the Bitwarden version it is based on, and
    links to release notes, the source and "Report an issue".
 4. Defaults are the same on every platform.
@@ -24,8 +27,15 @@ running.
 
 `apps/browser/src/multiwarden/multiwarden-settings.ts` and `popup/multiwarden-settings.component.*`.
 
+### Android
+
+A **Multiwarden** row below About in Settings (after login), with Hide Premium notices and the
+About section ([android#23](https://github.com/multiwarden/android/pull/23)). The other options
+join it as their features land on Android.
+
 ### Desktop
 
-A **Multiwarden** tab in Settings with Hide Premium notices and the About section
-([clients#25](https://github.com/multiwarden/clients/pull/25)). Save-account and page-load
+A **Multiwarden** tab in Settings with Hide Premium notices, Compact layout and the About section
+([clients#25](https://github.com/multiwarden/clients/pull/25),
+[clients#33](https://github.com/multiwarden/clients/pull/33)). Save-account and page-load
 options don't apply to the desktop app.
