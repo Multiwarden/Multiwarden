@@ -22,3 +22,10 @@ Copying or auto-copying a verification code works for items from any unlocked ac
 ### Android
 
 `AutofillTotpManagerImpl` uses the owning account's premium status and code.
+
+### Desktop
+
+Copy verification code makes the item's account active and checks that account's Premium
+(`apps/desktop/src/multiwarden/multiwarden-totp.ts`,
+[clients#41](https://github.com/multiwarden/clients/pull/41)). The desktop app has no fill, so
+rule 3 doesn't apply.

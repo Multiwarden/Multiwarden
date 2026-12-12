@@ -28,3 +28,7 @@ Settings → Multiwarden → Vault → Tidy up vault. Logic in `libs/common/src/
 ### Android
 
 ### Desktop
+
+Settings → Multiwarden → Vault → Tidy up vault opens a dialog with the same lists, from the
+shared `vault-tidy.ts`. Choosing an item closes the dialog and searches the vault list for it
+([clients#41](https://github.com/multiwarden/clients/pull/41)).
