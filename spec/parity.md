@@ -13,7 +13,7 @@ summary people read.
 | [Account for autofill on page load](features/page-load-account.md)         | ✅ 2026.11.0.2    | ➖                                  | ➖                                                                   | ➖  |
 | [Choosing the account when saving](features/save-account-picker.md)        | ✅ 2026.11.0.2    | 📋                                  | ➖                                                                   | 📋  |
 | [Passkeys from every unlocked account](features/multi-account-passkeys.md) | ✅ 2026.11.0.2    | 📋                                  | 📋                                                                   | 📋  |
-| [TOTP from the item's own account](features/multi-account-totp.md)         | ✅ 2026.11.0.2    | ✅ 2026.11.1.1                      | 🚧 [clients#41](https://github.com/multiwarden/clients/pull/41)      | 📋  |
+| [TOTP from the item's own account](features/multi-account-totp.md)         | ✅ 2026.11.0.2    | ✅ 2026.11.1.1                      | ✅ 2026.11.1.2                                                       | 📋  |
 | [Every screen says which account](features/account-labels.md)              | ✅ 2026.11.0.2    | ✅ 2026.11.1.2                      | ✅ 2026.11.0.4                                                       | 📋  |
 | [Combined vault](features/combined-vault.md)                               | ✅ 2026.11.0.2    | ✅ 2026.11.1.2 (no collections yet) | ✅ 2026.11.0.4 (organization and collection filters: active account) | 📋  |
 | [Multiwarden settings](features/multiwarden-settings.md)                   | ✅ 2026.11.0.2    | ✅ 2026.11.1.4                      | ✅ 2026.11.0.4                                                       | 📋  |
@@ -22,7 +22,7 @@ summary people read.
 | [Vault health for every account](features/vault-health.md)                 | ✅ 2026.11.0.6    | ➖                                  | ➖                                                                   | ➖  |
 | [One-click folders](features/folder-shortcuts.md)                          | ✅ 2026.11.0.6    | 📋                                  | ➖                                                                   | 📋  |
 | [Sorting the vault list](features/item-sort.md)                            | ✅ 2026.11.0.6    | 📋                                  | ➖                                                                   | 📋  |
-| [Tidy up vault](features/vault-tidy.md)                                    | ✅ 2026.11.0.6    | 📋                                  | 🚧 [clients#41](https://github.com/multiwarden/clients/pull/41)      | 📋  |
+| [Tidy up vault](features/vault-tidy.md)                                    | ✅ 2026.11.0.6    | 📋                                  | ✅ 2026.11.1.2                                                       | 📋  |
 | [Wildcard site lists](features/wildcard-domains.md)                        | ✅ 2026.11.0.6    | ✅ 2026.11.1.4                      | ➖                                                                   | 📋  |
 | [Compact layout](features/compact-layout.md)                               | ➖                | ➖                                  | ✅ 2026.11.0.6                                                       | ➖  |
 
