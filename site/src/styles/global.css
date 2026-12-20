@@ -1,11 +1,14 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 /* Dark mode follows data-theme on <html>, set before paint from the saved choice or the system. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Labels, versions and status: the technical voice of an open-source tool. */
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Multiwarden indigo, built around #5e5feb. */
   --color-brand-50: #f0f0fe;
@@ -65,32 +68,52 @@
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
 
+/* Accent text: the brand colour, flat. */
 @utility text-gradient {
-  @apply bg-gradient-to-r from-brand-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent;
+  @apply text-brand-500 dark:text-brand-400;
 }
 
 @utility card {
-  @apply rounded-2xl border border-zinc-200/80 bg-white/70 shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.03];
+  @apply rounded-xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-900/60;
 }
 
+/* Small mono label above a heading, e.g. "01 / Save". */
 @utility eyebrow {
-  @apply text-sm font-semibold tracking-wide text-brand-600 dark:text-brand-400;
+  @apply font-mono text-xs font-medium tracking-[0.08em] text-brand-600 uppercase dark:text-brand-400;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 ease-out active:scale-[0.98];
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4.5 py-2.5 text-sm font-semibold transition duration-200 ease-out active:scale-[0.98];
 }
 
 @utility btn-primary {
-  @apply bg-brand-500 text-white shadow-[0_8px_30px_-6px] shadow-brand-500/50 hover:bg-brand-600 hover:shadow-brand-500/60;
+  @apply bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200;
+}
+
+@utility btn-brand {
+  @apply bg-brand-500 text-white hover:bg-brand-600;
 }
 
 @utility btn-secondary {
-  @apply border border-zinc-300 bg-white/60 text-zinc-800 hover:border-zinc-400 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-zinc-100 dark:hover:border-white/30 dark:hover:bg-white/10;
+  @apply border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-400 hover:bg-zinc-50 dark:border-white/15 dark:bg-transparent dark:text-zinc-100 dark:hover:border-white/30 dark:hover:bg-white/5;
 }
 
 @utility pill {
-  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide whitespace-nowrap;
+}
+
+/* Hairline grid behind the hero, faded out towards the edges. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
+  &:where([data-theme="dark"] *) {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  }
 }
 
 /* Elements marked [data-reveal] fade up as they scroll into view, where scroll timelines exist. */
@@ -138,4 +161,12 @@
 }
 .prose-notes :where(li) {
   overflow-wrap: anywhere;
+}
+
+/* White hairlines, for the grid on a brand-coloured block. */
+.grid-lines--light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 90% 90% at 100% 0%, black 20%, transparent 70%);
 }
