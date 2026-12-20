@@ -63,9 +63,9 @@ Views:
   and so on), for planning the next work on one app.
 - **Roadmap**: board of feature issues only (`label:feature`) by Status.
 
-Workflows (board settings → Workflows): auto-add new issues from `multiwarden/multiwarden`,
-`multiwarden/clients`, `multiwarden/android` and `multiwarden/ios` that have the `feature` or
-`platform` label; item closed → Status "Released"; pull request merged → Status "Released".
+Workflows (board settings → Workflows): auto-add sub-issues, so a platform sub-issue from any
+repository joins the board as soon as it is added to its feature issue; item closed → Status
+"Released"; pull request merged → Status "Released".
 
 [parity.md](parity.md) stays the summary for people who don't open the board. When the two
 disagree, the board is right for "in progress" and the table is right for released versions.
