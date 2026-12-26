@@ -17,7 +17,8 @@ An optional denser vault table, navigation and page padding, so more items fit o
 ### Desktop
 
 Settings → Multiwarden → Interface → Compact layout
-([clients#33](https://github.com/multiwarden/clients/pull/33)).
+([clients#33](https://github.com/multiwarden/clients/pull/33)). Rows in the vault list are 52 pixels
+high instead of 77.
 
 ### Browser extension, Android
 

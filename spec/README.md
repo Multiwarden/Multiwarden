@@ -29,14 +29,22 @@ against the same description. This folder is that description.
 | [`hide-premium-notices`](features/hide-premium-notices.md)     | Option to hide Premium upgrade notices         |
 | [`side-by-side-install`](features/side-by-side-install.md)     | Installs next to the official Bitwarden app    |
 | [`vault-health`](features/vault-health.md)                     | Vault health reports for every account         |
-| [`folder-shortcuts`](features/folder-shortcuts.md)             | One-click folder chips above the vault list    |
 | [`item-sort`](features/item-sort.md)                           | Sorting the vault list by date or name         |
-| [`vault-tidy`](features/vault-tidy.md)                         | Merging duplicates, finding old passwords      |
+| [`vault-tidy`](features/vault-tidy.md)                         | Finding and merging duplicate logins           |
 | [`wildcard-domains`](features/wildcard-domains.md)             | Wildcards in blocked and excluded site lists   |
 | [`compact-layout`](features/compact-layout.md)                 | A denser layout option                         |
 
 The ID is the file name. It never changes once a feature has shipped somewhere, because issues,
 pull requests and release notes refer to it.
+
+## Before adding a feature
+
+Check that Bitwarden's own app on that platform doesn't already do it, and don't build a second
+way to do the same thing: every extra option is one more thing to understand and to keep working
+through upstream syncs. Check too that the screen a feature sits on is one people see; Multiwarden
+keeps some of Bitwarden's unfinished layouts switched off.
+
+Withdrawn: [`folder-shortcuts`](features/folder-shortcuts.md).
 
 ## Writing a feature page
 

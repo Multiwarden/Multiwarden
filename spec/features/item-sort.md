@@ -17,8 +17,8 @@ The vault list can be sorted by name, last edited, created or last used, instead
 
 ### Browser extension
 
-`apps/browser/src/multiwarden/item-sort.ts`; the sort button sits next to the folder chips
-([clients#33](https://github.com/multiwarden/clients/pull/33)).
+`apps/browser/src/multiwarden/item-sort.ts`; the sort button sits next to the search field
+and orders "All items" and search results.
 
 ### Android
 
@@ -28,4 +28,4 @@ autofill popup, because Android doesn't tell the app which item was chosen there
 
 ### Desktop
 
-Not needed: the desktop vault table already sorts by its columns.
+Not needed: the desktop vault table sorts by name and owner from its column headers.

@@ -4,8 +4,7 @@
 
 ## What the user gets
 
-A page that finds duplicate logins across every unlocked account and merges them, and lists
-passwords that are old or about to expire.
+A page that finds duplicate logins across every unlocked account and merges them.
 
 ## Rules
 
@@ -16,8 +15,8 @@ passwords that are old or about to expire.
    kept copy doesn't have, because merging would lose it.
 3. Nothing is merged without the user confirming it. "Merge all" merges every group after one
    confirmation, which says how many copies move to the trash.
-4. Old passwords: unchanged for more than 12 months. Expiring passwords: a custom field named
-   "Expires" (or "Expiry", "Expiration", "Verloopt") holding a date within 30 days.
+4. The page is about duplicates only. Weak, reused and exposed passwords are in Bitwarden's own
+   reports ([vault-health](vault-health.md)).
 5. All of it runs on the device; nothing new is sent to a server.
 
 ## Platform notes
@@ -35,6 +34,6 @@ Choosing an item opens it in its own account.
 
 ### Desktop
 
-Settings → Multiwarden → Vault → Tidy up vault opens a dialog with the same lists, from the
+Settings → Multiwarden → Vault → Tidy up vault opens a dialog with the same list, from the
 shared `vault-tidy.ts`. Choosing an item closes the dialog and searches the vault list for it
 ([clients#41](https://github.com/multiwarden/clients/pull/41)).
