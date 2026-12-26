@@ -1,6 +1,8 @@
 ---
 // A service's own icon, as inline SVG so it needs no request. The files in src/logos come from the
-// "logos" set by Gil Barbara (CC0). The icons are trademarks of their owners and are shown unchanged.
+// "logos" set by Gil Barbara (CC0). The icons are trademarks of their owners and are shown
+// unchanged, except that GitHub's is white in dark mode, like GitHub's own white version. PayPal's is too dark for
+// dark mode, so it gets a white tile there.
 import type { LogoId } from "../data/accounts";
 
 interface Props {
@@ -13,4 +15,15 @@ const files = import.meta.glob<string>("../logos/*.svg", { query: "?raw", import
 const svg = files[`../logos/${id}.svg`].replace("<svg ", '<svg width="100%" height="100%" ');
 ---
 
-<span class:list={["block", className]} aria-hidden="true" set:html={svg} />
+<span class:list={["block", `logo-${id}`, className]} aria-hidden="true" set:html={svg} />
+
+<style>
+  :global([data-theme="dark"]) .logo-github :global(path) {
+    fill: #fff;
+  }
+  :global([data-theme="dark"]) .logo-paypal {
+    padding: 0.2em;
+    border-radius: 0.35em;
+    background: #fff;
+  }
+</style>

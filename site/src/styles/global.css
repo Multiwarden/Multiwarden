@@ -31,6 +31,32 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* The large fields, from the page header down. In dark mode the indigo gets deep. */
+@theme inline {
+  --color-field: var(--field);
+  --color-tint-0: var(--tint-0);
+  --color-tint-1: var(--tint-1);
+  --color-tint-2: var(--tint-2);
+  --color-tint-3: var(--tint-3);
+  --color-on-tint: var(--on-tint);
+}
+:root {
+  --field: var(--color-brand-500);
+  --tint-0: #fff;
+  --tint-1: var(--color-brand-100);
+  --tint-2: var(--color-brand-200);
+  --tint-3: var(--color-brand-300);
+  --on-tint: var(--color-ink);
+}
+:root[data-theme="dark"] {
+  --field: var(--color-ink);
+  --tint-0: var(--color-ink);
+  --tint-1: var(--color-brand-900);
+  --tint-2: var(--color-brand-800);
+  --tint-3: var(--color-brand-700);
+  --on-tint: #fff;
+}
+
 @layer base {
   html {
     @apply scroll-smooth bg-white text-ink antialiased;

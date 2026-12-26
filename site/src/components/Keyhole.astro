@@ -249,7 +249,14 @@ import { accounts, logins } from "../data/accounts";
     --look: 0;
     --middle: 0px;
     --gutter: clamp(1.25rem, 3vw, 3rem);
+    --behind: var(--color-brand-200);
+    --side: var(--color-brand-800);
     color: var(--color-ink);
+  }
+  /* In the dark, the light comes from behind the keyhole. */
+  :global([data-theme="dark"]) .stage {
+    --behind: var(--color-brand-600);
+    --side: var(--color-brand-500);
   }
   .stage.is-live {
     height: calc(var(--h) * 2.5);
@@ -278,7 +285,7 @@ import { accounts, logins } from "../data/accounts";
     display: flex;
     flex-direction: column;
     height: var(--h);
-    background: var(--color-brand-200);
+    background: var(--behind);
   }
   .reel {
     position: relative;
@@ -389,7 +396,7 @@ import { accounts, logins } from "../data/accounts";
 
   /* The thickness of the field, seen at the top left of the hole */
   .edge {
-    background: var(--color-brand-800);
+    background: var(--side);
     pointer-events: none;
   }
 
@@ -399,7 +406,7 @@ import { accounts, logins } from "../data/accounts";
     grid-template: "start" auto "slot" minmax(0, 1fr) "end" auto "lead" auto "cta" auto / 100%;
     min-height: var(--h);
     padding: 1.25rem var(--gutter) 1.5rem;
-    background: var(--color-brand-500);
+    background: var(--field);
     color: #fff;
   }
   .front h1 {

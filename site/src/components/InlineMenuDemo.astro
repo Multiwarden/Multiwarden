@@ -1,7 +1,7 @@
 ---
 // The extension's inline autofill menu on a sign-in page, offering one login from each of two
 // unlocked accounts. The site icon is a made-up favicon for the made-up Acme Cloud. Sizes, colours and icons follow the extension's own inline menu
-// (apps/browser/src/autofill/overlay/inline-menu in multiwarden/clients, light theme); the
+// (apps/browser/src/autofill/overlay/inline-menu in multiwarden/clients, light and dark themes); the
 // account label after "·" is what Multiwarden adds when several accounts are unlocked.
 // Pure HTML and CSS: the menu opens, the second login is picked, and the form is filled, on a loop.
 
@@ -12,14 +12,14 @@ const items = [
 ---
 
 <div class="demo relative mx-auto w-full max-w-[34rem]" aria-hidden="true">
-  <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgb(24_24_27/0.25)] dark:border-white/10 dark:shadow-black/50">
-    <div class="flex items-center gap-3 border-b border-zinc-200 bg-zinc-50 px-4 py-3">
+  <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgb(24_24_27/0.25)] dark:border-white/10 dark:bg-zinc-900 dark:shadow-black/50">
+    <div class="flex items-center gap-3 border-b border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-zinc-800 px-4 py-3">
       <div class="flex gap-1.5">
-        <span class="size-3 rounded-full bg-zinc-300"></span>
-        <span class="size-3 rounded-full bg-zinc-300"></span>
-        <span class="size-3 rounded-full bg-zinc-300"></span>
+        <span class="size-3 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+        <span class="size-3 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+        <span class="size-3 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
       </div>
-      <div class="flex-1 truncate rounded-lg bg-white px-3 py-1.5 text-xs text-zinc-500 ring-1 ring-zinc-200">
+      <div class="flex-1 truncate rounded-lg bg-white px-3 py-1.5 text-xs text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:ring-white/10">
         app.acme.example/login
       </div>
       <img src="/logo.png" alt="" class="size-5 rounded" />
@@ -90,12 +90,37 @@ const items = [
 </div>
 
 <style>
+  .demo {
+    --page: #fff;
+    --menu: #fff;
+    --hover: #f4f4f5;
+    --line: #d4d4d8;
+    --text: #18181b;
+    --label: #52525b;
+    --muted: #71717a;
+    --accent: #4c46dd;
+    --button: #27272a;
+    --on-button: #fff;
+  }
+  /* The menu's colours are the extension's own (legacy-theme.scss). */
+  :global([data-theme="dark"]) .demo {
+    --page: #18181b;
+    --menu: #27272a;
+    --hover: #202023;
+    --line: #52525b;
+    --text: #f4f4f5;
+    --label: #a1a1aa;
+    --muted: #a1a1aa;
+    --accent: #8a86f2;
+    --button: #f4f4f5;
+    --on-button: #18181b;
+  }
   /* The page inside the browser window: a plain sign-in form. */
   .page {
     padding: 1.75rem 2rem 3rem;
     font-family: Inter, "Inter Variable", sans-serif;
-    color: #18181b;
-    background: #fff;
+    color: var(--text);
+    background: var(--page);
   }
   .page-title {
     margin-bottom: 1.25rem;
@@ -107,7 +132,7 @@ const items = [
     margin-bottom: 0.35rem;
     font-size: 0.8rem;
     font-weight: 500;
-    color: #52525b;
+    color: var(--label);
   }
   .field {
     position: relative;
@@ -116,19 +141,19 @@ const items = [
     height: 2.5rem;
     margin-bottom: 1rem;
     padding: 0 0.75rem;
-    border: 1px solid #d4d4d8;
+    border: 1px solid var(--line);
     border-radius: 0.5rem;
     font-size: 0.9rem;
   }
   .field--focus {
     margin-bottom: 0;
-    border-color: #4c46dd;
+    border-color: var(--accent);
     box-shadow: 0 0 0 3px rgb(76 70 221 / 0.15);
   }
   .caret {
     width: 1px;
     height: 1.1rem;
-    background: #18181b;
+    background: var(--text);
   }
   .value {
     position: absolute;
@@ -141,15 +166,15 @@ const items = [
   .forgot {
     margin: -0.25rem 0 2rem;
     font-size: 0.8rem;
-    color: #4c46dd;
+    color: var(--accent);
   }
   .submit {
     display: grid;
     place-items: center;
     height: 2.5rem;
     border-radius: 0.5rem;
-    background: #27272a;
-    color: #fff;
+    background: var(--button);
+    color: var(--on-button);
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -159,7 +184,7 @@ const items = [
     z-index: 5;
   }
 
-  /* The inline menu, as styled by the extension (list.scss, light theme, 1rem = 10px there). */
+  /* The inline menu, as styled by the extension (list.scss, 1rem = 10px there). */
   .mw-inline-menu {
     position: absolute;
     top: 0.25rem;
@@ -168,12 +193,12 @@ const items = [
     min-width: 260px;
     max-height: 180px;
     overflow: hidden;
-    border: 1px solid #d4d4d8;
+    border: 1px solid var(--line);
     border-radius: 4px;
-    background: #fff;
+    background: var(--menu);
     box-shadow: rgba(0, 0, 0, 0.1) 2px 4px 6px 0px;
     font-family: Inter, "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: #18181b;
+    color: var(--text);
   }
   .list {
     margin: 0;
@@ -184,7 +209,7 @@ const items = [
     padding: 2px;
   }
   .item:not(:last-child) {
-    border-bottom: 1px solid #d4d4d8;
+    border-bottom: 1px solid var(--line);
   }
   .cipher {
     display: flex;
@@ -221,11 +246,11 @@ const items = [
   }
   .cipher-name {
     font-size: 16px;
-    color: #18181b;
+    color: var(--text);
   }
   .cipher-subtitle {
     font-size: 14px;
-    color: #71717a;
+    color: var(--muted);
   }
   .view {
     display: flex;
@@ -238,7 +263,7 @@ const items = [
   .view svg {
     width: 20px;
     height: 20px;
-    fill: #4c46dd;
+    fill: var(--accent);
   }
   .pointer {
     position: absolute;
@@ -268,7 +293,7 @@ const items = [
   }
   @media (prefers-reduced-motion: reduce) {
     .item--picked .cipher {
-      background: #f4f4f5;
+      background: var(--hover);
     }
   }
 
@@ -296,7 +321,7 @@ const items = [
     }
     35%,
     46% {
-      background: #f4f4f5;
+      background: var(--hover);
     }
     47%,
     100% {
