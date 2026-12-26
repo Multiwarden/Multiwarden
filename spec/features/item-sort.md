@@ -29,3 +29,9 @@ autofill popup, because Android doesn't tell the app which item was chosen there
 ### Desktop
 
 Not needed: the desktop vault table sorts by name and owner from its column headers.
+
+### iOS
+
+A sort button in the top bar of the vault and of every item list. "Last used" counts opening an
+item, copying from it and filling it, including from the QuickType bar. Bitwarden's iOS app doesn't
+keep this, so Multiwarden remembers the times of the last 1,000 items on the device.

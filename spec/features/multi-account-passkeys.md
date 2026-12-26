@@ -36,4 +36,5 @@ The desktop app's passkey provider, where the OS supports it.
 
 ### iOS
 
-The AutoFill extension's passkey support.
+The AutoFill extension's passkey support, for the same accounts as
+[autofill](multi-account-autofill.md). A new passkey starts at "Save to account".

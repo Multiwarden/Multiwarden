@@ -29,3 +29,8 @@ Copy verification code makes the item's account active and checks that account's
 (`apps/desktop/src/multiwarden/multiwarden-totp.ts`,
 [clients#41](https://github.com/multiwarden/clients/pull/41)). The desktop app has no fill, so
 rule 3 doesn't apply.
+
+### iOS
+
+The codes in the AutoFill extension's list and the QuickType bar, for the same accounts as
+[autofill](multi-account-autofill.md).

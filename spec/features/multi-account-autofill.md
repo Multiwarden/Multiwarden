@@ -54,7 +54,8 @@ Applies to the desktop app's autotype (Windows) where available.
 
 ### iOS
 
-AutoFill credential provider extension: the AutoFill list has a section per other account, and the
-QuickType bar suggests their logins ([ios#2](https://github.com/multiwarden/ios/pull/2)). The
-extension runs in its own process, so for now another account only takes part when its vault
-timeout is **Never**.
+The AutoFill extension runs in its own process, so it unlocks every account that Face ID or
+Touch ID can unlock, with one prompt, along with accounts whose vault timeout is **Never**.
+Accounts that need a PIN or the master password don't take part. The list has a section per
+account. The QuickType bar suggests every account's logins too, but iOS leaves no room there to
+say which account a login is from.
