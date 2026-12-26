@@ -1,30 +1,8 @@
 # One-click folders
 
-**ID:** `folder-shortcuts` · **Status:** see [parity](../parity.md)
+**ID:** `folder-shortcuts` · **Status:** withdrawn in December 2026
 
-## What the user gets
-
-A row of folder chips above the vault list, so a folder is one tap away instead of a filter menu.
-
-## Rules
-
-1. The chips list the folders of the vault being shown; in the [combined vault](combined-vault.md)
-   that is every unlocked account's folders, named "account · folder".
-2. Tapping a chip shows that folder; tapping it again shows all items.
-3. The chips can be turned off in [Multiwarden settings](multiwarden-settings.md) (on by default).
-
-## Platform notes
-
-### Browser extension
-
-Above the popup's item list, together with the sort button
-([clients#33](https://github.com/multiwarden/clients/pull/33)).
-
-### Android
-
-Above the vault. The vault's home screen shows groups instead of one list, so a chip opens its
-folder, and going back shows all items again.
-
-### Desktop
-
-Not needed: the desktop app already lists folders in its side navigation.
+A row of folder chips above the vault list. Bitwarden's apps already have this: the extension and
+the desktop app filter by folder, and the Android and iOS home screens list every folder. The
+chips were removed on every platform and are not built again. This page stays because older issues
+and release notes link to it.

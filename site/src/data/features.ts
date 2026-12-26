@@ -44,7 +44,7 @@ export const features: Feature[] = [
   },
   {
     name: "Tidy up vault",
-    detail: "Find duplicates and stray items across accounts.",
+    detail: "Find and merge duplicate logins across accounts.",
     support: { browser: true, android: "soon", desktop: true, ios: false },
   },
   {
