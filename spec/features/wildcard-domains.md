@@ -32,3 +32,7 @@ still matches exactly ([android#23](https://github.com/multiwarden/android/pull/
 ### Desktop
 
 The desktop app has no site lists.
+
+### iOS
+
+Not applicable: Bitwarden's iOS app has no list of sites to skip.

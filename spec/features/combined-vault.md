@@ -35,8 +35,8 @@ switcher, while more than one account is unlocked
 ([android#18](https://github.com/multiwarden/android/pull/18),
 [android#23](https://github.com/multiwarden/android/pull/23) for the name). Folder, type and
 search lists use the combined vault; another account's item opens view-only and says which
-account to switch to. Not yet: collections from other accounts, and editing other accounts' items
-in place.
+account to switch to. Not yet: editing other accounts' items in place, asking which
+account a new item goes into, and other accounts' collections and Sends.
 
 ### Desktop
 

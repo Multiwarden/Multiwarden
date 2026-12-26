@@ -54,4 +54,7 @@ Applies to the desktop app's autotype (Windows) where available.
 
 ### iOS
 
-AutoFill credential provider extension.
+AutoFill credential provider extension: the AutoFill list has a section per other account, and the
+QuickType bar suggests their logins ([ios#2](https://github.com/multiwarden/ios/pull/2)). The
+extension runs in its own process, so for now another account only takes part when its vault
+timeout is **Never**.
