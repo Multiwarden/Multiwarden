@@ -32,3 +32,9 @@ host (`com.multiwarden.desktop`), IPC and SSH agent sockets, biometric key entri
 entry, so it runs next to Bitwarden's desktop app. `bitwarden://` links are only taken when
 Bitwarden doesn't handle them. No self-update. Branding by `multiwarden/scripts/brand-desktop.mjs`.
 On Windows only one app can serve the SSH agent pipe.
+
+### iOS
+
+Bundle ID `com.multiwarden.ios` and its own app group. Builds are unsigned until there is an Apple
+developer account. The "not affiliated" notice (rule 3) follows with
+[`multiwarden-settings`](multiwarden-settings.md).

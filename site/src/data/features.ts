@@ -50,11 +50,11 @@ export const features: Feature[] = [
   {
     name: "Wildcard site lists",
     detail: "Match every subdomain of a site with one entry.",
-    support: { browser: true, android: true, desktop: null, ios: false },
+    support: { browser: true, android: true, desktop: null, ios: null },
   },
   {
     name: "Installs next to Bitwarden",
     detail: "Keeps its own data, so the official app can stay.",
-    support: { browser: true, android: true, desktop: true, ios: false },
+    support: { browser: true, android: true, desktop: true, ios: true },
   },
 ];
