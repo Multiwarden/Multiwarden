@@ -3,23 +3,28 @@
 
 export const accounts = [
   { id: "personal", name: "Personal", colour: "var(--color-brand-200)" },
-  { id: "work", name: "Work", colour: "var(--color-white)" },
-  { id: "family", name: "Family", colour: "var(--color-brand-300)" },
+  { id: "work", name: "Work", colour: "var(--color-brand-300)" },
+  { id: "family", name: "Family", colour: "var(--color-white)" },
   { id: "studio", name: "Studio", colour: "var(--color-brand-100)" },
 ] as const;
 
 export type AccountId = (typeof accounts)[number]["id"];
 
-// Neighbouring rows belong to different accounts, so the stripes stay visible.
-export const logins: { name: string; account: AccountId }[] = [
-  { name: "GitHub", account: "personal" },
-  { name: "GitHub", account: "work" },
-  { name: "Netflix", account: "family" },
-  { name: "Figma", account: "studio" },
-  { name: "Gmail", account: "personal" },
-  { name: "Slack", account: "work" },
-  { name: "Disney+", account: "family" },
-  { name: "Gmail", account: "studio" },
-  { name: "PayPal", account: "personal" },
-  { name: "Spotify", account: "family" },
+/** The services' own logos, from src/logos. */
+export type LogoId =
+  "github" | "netflix" | "notion" | "youtube" | "slack" | "airbnb" | "dribbble" | "reddit" | "spotify";
+
+// Neighbouring rows belong to different accounts, so the stripes stay visible. Coloured logos go on
+// the lighter tints, black ones on the darker.
+export const logins: { name: string; logo: LogoId; account: AccountId }[] = [
+  { name: "GitHub", logo: "github", account: "personal" },
+  { name: "GitHub", logo: "github", account: "work" },
+  { name: "Netflix", logo: "netflix", account: "family" },
+  { name: "Notion", logo: "notion", account: "studio" },
+  { name: "YouTube", logo: "youtube", account: "personal" },
+  { name: "Slack", logo: "slack", account: "work" },
+  { name: "Airbnb", logo: "airbnb", account: "family" },
+  { name: "Dribbble", logo: "dribbble", account: "studio" },
+  { name: "Reddit", logo: "reddit", account: "personal" },
+  { name: "Spotify", logo: "spotify", account: "family" },
 ];

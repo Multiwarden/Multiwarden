@@ -55,7 +55,8 @@ policy and the welcome page (`/welcome/`) that the browser extension opens after
 
 The design has one idea: the logo's keyhole, with every vault behind it. The colours are the
 Multiwarden indigo and its tints, the same as in the apps; each account behind the keyhole has its
-own tint (`site/src/data/accounts.ts`, palette in `site/src/styles/global.css`). Headlines are set in Darker Grotesque, everything else in Inter; both are self-hosted.
+own tint (`site/src/data/accounts.ts`, palette in `site/src/styles/global.css`). The logins behind the
+keyhole show the services' own logos (`site/src/logos/`). Headlines are set in Darker Grotesque, everything else in Inter; both are self-hosted.
 
 ```sh
 cd site

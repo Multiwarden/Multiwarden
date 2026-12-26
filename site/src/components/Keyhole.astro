@@ -6,6 +6,7 @@
 // The field and its text are one layer with a `clip-path` hole, so the hole also cuts the text
 // away as it grows. Without JavaScript the field and the list are two plain blocks. With reduced
 // motion the field disappears in one step instead of growing.
+import ServiceLogo from "./ServiceLogo.astro";
 import { accounts, logins } from "../data/accounts";
 
 const colour = Object.fromEntries(accounts.map((a) => [a.id, a.colour]));
@@ -19,7 +20,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
         {
           logins.map((l) => (
             <li class="row" data-account={l.account} style={`background:${colour[l.account]}`}>
-              <span class="row-name">{l.name}</span>
+              <span class="row-name"><ServiceLogo id={l.logo} name={l.name} /></span>
               <span class="row-account">{label[l.account]}</span>
             </li>
           ))
@@ -116,7 +117,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       edge.style.clipPath = `path(evenodd, "${field}${hole(cx + depth, cy + depth, scale)}")`;
       front.style.visibility = edge.style.visibility = p === 1 ? "hidden" : "";
       view.style.setProperty("--p", p.toFixed(4));
-      // The names stay in the middle until the hole is wide enough to show the left edge.
+      // The logos stay in the middle until the hole is wide enough to show the left edge.
       const q = Math.max(0, (p - 0.5) / 0.5);
       view.style.setProperty("--q", (q * q * (3 - 2 * q)).toFixed(4));
       stage.toggleAttribute("data-inside", p > 0.95);
@@ -249,17 +250,15 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
   }
   /* From the middle of the keyhole to the left edge of the list as --q goes from 0 to 1. */
   .row-name {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: min(calc((var(--h) - var(--bar)) / var(--n) * 0.92), 22cqw);
-    line-height: 0.8;
-    letter-spacing: -0.03em;
-    /* The font sits high in its line box. */
-    padding-bottom: 0.12em;
+    --peek: 0.7;
     transform: translateX(
-      calc((1 - var(--q)) * (50cqw - 50% + var(--look) * 7cqw) + var(--q) * var(--gutter))
-    );
-    transition: font-size 0.5s var(--ease-out-expo);
+        calc((1 - var(--q)) * (50cqw - 50% + var(--look) * 7cqw) + var(--q) * var(--gutter))
+      )
+      scale(calc(var(--peek) + (1 - var(--peek)) * var(--q)));
+  }
+  .row-name :global(.logo) {
+    height: min(calc((var(--h) - var(--bar)) / var(--n) * 0.58 * var(--size)), calc(62cqw / var(--ratio)));
+    transition: height 0.5s var(--ease-out-expo);
   }
   .row-account {
     position: absolute;
@@ -411,6 +410,9 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       align-self: end;
       margin-top: 0;
     }
+    .row-name {
+      --peek: 1;
+    }
     .bar p {
       display: block;
     }
@@ -427,7 +429,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
   }
   @media (prefers-reduced-motion: reduce) {
     .row,
-    .row-name {
+    .row-name :global(.logo) {
       transition: none;
     }
   }

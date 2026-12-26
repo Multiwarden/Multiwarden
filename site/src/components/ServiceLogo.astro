@@ -1,0 +1,33 @@
+---
+// A service's own logo, as inline SVG so it needs no request. The files in src/logos come from the
+// "logos" set by Gil Barbara (CC0); github.svg puts its icon and lettering side by side. The logos
+// are trademarks of their owners and are shown unchanged.
+import type { LogoId } from "../data/accounts";
+
+interface Props {
+  id: LogoId;
+  name: string;
+}
+const { id, name } = Astro.props;
+
+const files = import.meta.glob<string>("../logos/*.svg", { query: "?raw", import: "default", eager: true });
+const svg = files[`../logos/${id}.svg`];
+const [, width, height] = svg.match(/viewBox="0 0 (\S+) (\S+)"/)!.map(Number);
+
+// Logos of the same height don't look equally large: lettering without an icon needs less.
+const size = { netflix: 0.85, notion: 1.2, airbnb: 1.15, reddit: 1.15, spotify: 1.15 }[id as string] ?? 1;
+---
+
+<span class="logo" role="img" aria-label={name} style={`--ratio:${(width / height).toFixed(3)};--size:${size}`} set:html={svg} />
+
+<style is:global>
+  .logo {
+    display: block;
+    aspect-ratio: var(--ratio);
+  }
+  .logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
