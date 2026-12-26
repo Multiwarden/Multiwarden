@@ -309,12 +309,14 @@ import { accounts, logins } from "../data/accounts";
         calc((1 - var(--q)) * (50cqw - var(--edge) - 50% + var(--middle) + var(--look) * 7cqw) + var(--q) * 0.9em)
       )
       scale(calc(var(--peek) + (1 - var(--peek)) * var(--q)));
-    --peek: 0.72;
+    --peek: 0.66;
+    /* So the longest address stays clear of the buttons. */
+    --largest: 5.4cqw;
     flex: 1 1 0;
     min-height: 0;
     overflow: hidden;
     padding-block: calc(var(--gap) / 2);
-    font-size: min(calc((var(--h) - var(--bar)) / var(--n) * 0.3), 5.6cqw);
+    font-size: min(calc((var(--h) - var(--bar)) / var(--n) * 0.3), var(--largest));
     transition-property: flex-grow, font-size, padding;
     transition-duration: 0.5s;
     transition-timing-function: var(--ease-out-expo);
@@ -323,6 +325,12 @@ import { accounts, logins } from "../data/accounts";
     flex-grow: 0.00001;
     padding-block: 0;
     visibility: hidden;
+  }
+  /* From here on an entry has a third button. */
+  @media (min-width: 36.01rem) {
+    .row {
+      --largest: 4.6cqw;
+    }
   }
   .bar {
     position: relative;
@@ -485,7 +493,7 @@ import { accounts, logins } from "../data/accounts";
       margin-top: 0;
     }
     .row {
-      --peek: 0.9;
+      --peek: 0.84;
     }
     .bar p {
       display: block;
