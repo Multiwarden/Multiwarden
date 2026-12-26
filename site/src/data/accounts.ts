@@ -1,11 +1,11 @@
-// The made-up accounts and logins behind the keyhole on the home page. Every account has one
-// colour, used wherever the site shows that account.
+// The made-up accounts and logins behind the keyhole on the home page. Every account has its
+// own tint of the Multiwarden indigo.
 
 export const accounts = [
-  { id: "personal", name: "Personal", colour: "var(--color-lilac)" },
-  { id: "work", name: "Work", colour: "var(--color-mint)" },
-  { id: "family", name: "Family", colour: "var(--color-sun)" },
-  { id: "studio", name: "Studio", colour: "var(--color-coral)" },
+  { id: "personal", name: "Personal", colour: "var(--color-brand-200)" },
+  { id: "work", name: "Work", colour: "var(--color-white)" },
+  { id: "family", name: "Family", colour: "var(--color-brand-300)" },
+  { id: "studio", name: "Studio", colour: "var(--color-brand-100)" },
 ] as const;
 
 export type AccountId = (typeof accounts)[number]["id"];

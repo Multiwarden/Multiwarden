@@ -23,12 +23,8 @@
   --color-brand-900: #2e2d7b;
   --color-brand-950: #1c1a48;
 
-  /* The vaults behind the keyhole: flat fields, always with ink text. */
-  --color-lilac: #d6d5ff;
-  --color-mint: #4fdfa7;
-  --color-sun: #ffd02e;
-  --color-coral: #ff7f5f;
-  --color-ink: #14113a;
+  /* Text on the light tints, and the dark fields. */
+  --color-ink: var(--color-brand-950);
 }
 
 :root {
@@ -42,8 +38,7 @@
     color-scheme: light;
   }
   html[data-theme="dark"] {
-    background: #0e0c26;
-    @apply text-zinc-100;
+    @apply bg-zinc-950 text-zinc-100;
     color-scheme: dark;
   }
   ::selection {

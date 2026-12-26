@@ -10,7 +10,7 @@ import { getReleases, latestFor } from "../lib/releases";
 const releases = await getReleases();
 const chromeStore = platforms.find((p) => p.id === "browser")?.stores.find((s) => s.label === "Chrome Web Store");
 
-const colours = { browser: "bg-lilac", android: "bg-mint", desktop: "bg-sun", ios: "bg-coral" };
+const colours = { browser: "bg-white", android: "bg-brand-100", desktop: "bg-brand-200", ios: "bg-brand-300" };
 const platformRows = platforms.map((p) => ({ ...p, release: latestFor(releases, p.id) }));
 
 // What people should know before they trust a password manager with their accounts.
@@ -39,7 +39,7 @@ const facts = [
   <Keyhole>
     <a
       href="/download/"
-      class="btn bg-white !px-6 !py-3.5 text-base text-ink hover:bg-lilac"
+      class="btn bg-white !px-6 !py-3.5 text-base text-ink hover:bg-brand-100"
       data-download-cta
       data-store={chromeStore?.url}
       data-available={platformRows
@@ -55,11 +55,11 @@ const facts = [
 
   <!-- The real extension UI -->
   <section id="features" class="grid scroll-mt-16 text-ink lg:grid-cols-2">
-    <div class="demo-field bg-mint">
+    <div class="demo-field bg-brand-100">
       <h2 class="display">Click a login field. Every account answers.</h2>
       <div class="demo-visual"><InlineMenuDemo /></div>
     </div>
-    <div class="demo-field bg-sun">
+    <div class="demo-field bg-brand-200">
       <h2 class="display">Save a new login. Pick where it goes.</h2>
       <!-- The account menu hangs below the bar. -->
       <div class="demo-visual"><div class="pb-20"><SaveBarDemo /></div></div>
@@ -76,7 +76,7 @@ const facts = [
             <dd class="max-w-md text-lg text-pretty text-white/80">
               {f.text}{" "}
               {f.link && (
-                <a href={f.link.href} class="font-semibold whitespace-nowrap text-white underline underline-offset-4 hover:text-mint">
+                <a href={f.link.href} class="font-semibold whitespace-nowrap text-white underline underline-offset-4 hover:text-brand-300">
                   {f.link.label}
                 </a>
               )}

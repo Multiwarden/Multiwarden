@@ -28,7 +28,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       <div class="bar">
         <p>Every account you unlock, in one list. Or one at a time.</p>
         <div class="chips" role="group" aria-label="Show logins from">
-          <button type="button" data-show="all" aria-pressed="true" style="--c:#fff">All</button>
+          <button type="button" data-show="all" aria-pressed="true" style="--c:var(--color-brand-500);--on:#fff">All</button>
           {
             accounts.map((a) => (
               <button type="button" data-show={a.id} aria-pressed="false" style={`--c:${a.colour}`}>
@@ -296,7 +296,6 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
     cursor: pointer;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--c);
     transition: background-color 0.2s;
   }
   .chips button:hover {
@@ -304,7 +303,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
   }
   .chips button[aria-pressed="true"] {
     background: var(--c);
-    color: var(--color-ink);
+    color: var(--on, var(--color-ink));
   }
 
   /* The thickness of the field, seen at the top left of the hole */
