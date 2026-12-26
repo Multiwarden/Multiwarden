@@ -29,9 +29,10 @@ running.
 
 ### Android
 
-A **Multiwarden** row below About in Settings (after login), with Hide Premium notices and the
-About section ([android#23](https://github.com/multiwarden/android/pull/23)). The other options
-join it as their features land on Android.
+A **Multiwarden** row below About in Settings (after login), with the save account, folder
+shortcuts and Hide Premium notices options, Tidy up vault and the About section
+([android#23](https://github.com/multiwarden/android/pull/23)). Page-load and compact layout
+options don't apply to the Android app.
 
 ### Desktop
 

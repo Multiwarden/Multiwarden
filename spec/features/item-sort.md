@@ -22,6 +22,10 @@ The vault list can be sorted by name, last edited, created or last used, instead
 
 ### Android
 
+A sort button in the top bar of the vault and of every item list. "Last used" counts opening,
+copying and filling from the app. It doesn't count filling straight from the keyboard or the
+autofill popup, because Android doesn't tell the app which item was chosen there.
+
 ### Desktop
 
 Not needed: the desktop vault table already sorts by its columns.

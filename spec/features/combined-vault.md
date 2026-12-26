@@ -31,12 +31,11 @@ Shared core in `libs/angular/src/multiwarden/` (`MultiwardenCombinedService`); t
 ### Android
 
 **Combined** ("All unlocked accounts together") at the top of the vault screen's account
-switcher, while more than one account is unlocked
-([android#18](https://github.com/multiwarden/android/pull/18),
-[android#23](https://github.com/multiwarden/android/pull/23) for the name). Folder, type and
-search lists use the combined vault; another account's item opens view-only and says which
-account to switch to. Not yet: editing other accounts' items in place, asking which
-account a new item goes into, and other accounts' collections and Sends.
+switcher, while more than one account is unlocked. Lists, collections, search, Sends and the
+autofill item picker show every unlocked account. Another account's item opens, copies, edits and
+deletes in its own account, and a new item or Send asks which account it goes into
+([android#18](https://github.com/multiwarden/android/pull/18), [android#35](https://github.com/multiwarden/android/pull/35),
+[android#36](https://github.com/multiwarden/android/pull/36)).
 
 ### Desktop
 
