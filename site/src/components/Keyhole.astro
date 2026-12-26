@@ -1,0 +1,435 @@
+---
+// The opening of the home page: the logo's keyhole, cut out of an indigo field, with the logins
+// of several accounts behind it. Scrolling moves through the keyhole into the list, where the
+// buttons show one account at a time.
+//
+// The field and its text are one layer with a `clip-path` hole, so the hole also cuts the text
+// away as it grows. Without JavaScript the field and the list are two plain blocks. With reduced
+// motion the field disappears in one step instead of growing.
+import { accounts, logins } from "../data/accounts";
+
+const colour = Object.fromEntries(accounts.map((a) => [a.id, a.colour]));
+const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
+---
+
+<section class="stage" data-stage>
+  <div class="view" data-view>
+    <div class="vault">
+      <ul class="rows" data-rows style={`--n:${logins.length}`} aria-label="Example logins from four accounts">
+        {
+          logins.map((l) => (
+            <li class="row" data-account={l.account} style={`background:${colour[l.account]}`}>
+              <span class="row-name">{l.name}</span>
+              <span class="row-account">{label[l.account]}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="bar">
+        <p>Every account you unlock, in one list. Or one at a time.</p>
+        <div class="chips" role="group" aria-label="Show logins from">
+          <button type="button" data-show="all" aria-pressed="true" style="--c:#fff">All</button>
+          {
+            accounts.map((a) => (
+              <button type="button" data-show={a.id} aria-pressed="false" style={`--c:${a.colour}`}>
+                {a.name}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="edge" data-edge aria-hidden="true"></div>
+
+    <div class="front" data-front>
+      <h1>
+        <span class="line line--one"><span>One <br />keyhole. </span></span>
+        <span class="line line--every"><span>Every <br />vault.</span></span>
+      </h1>
+      <div class="slot" data-slot></div>
+      <p class="lead">
+        Multiwarden is an unofficial Bitwarden client for people with more than one account. It uses all of them at
+        once.
+      </p>
+      <div class="cta"><slot /></div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Inline, so the hole is there at first paint.
+  (() => {
+    const stage = document.querySelector("[data-stage]");
+    const view = stage.querySelector("[data-view]");
+    const front = stage.querySelector("[data-front]");
+    const edge = stage.querySelector("[data-edge]");
+    const slot = stage.querySelector("[data-slot]");
+    const rows = stage.querySelector("[data-rows]");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // The keyhole in the logo's own units: a circle at 256,216 with radius 77 on a wedge that
+    // ends at y 410.
+    const LOGO = { x: 256, y: 216, r: 77, top: 139, width: 154, height: 271 };
+    const hole = (x, y, s) => {
+      const p = (px, py) => `${(x + (px - LOGO.x) * s).toFixed(1)} ${(y + (py - LOGO.y) * s).toFixed(1)}`;
+      const r = (LOGO.r * s).toFixed(1);
+      return `M${p(298, 280)}L${p(320, 410)}L${p(192, 410)}L${p(214, 280)}A${r} ${r} 0 1 1 ${p(298, 280)}Z`;
+    };
+
+    let size;
+    let opening = 1;
+    let queued = false;
+
+    function measure() {
+      const v = view.getBoundingClientRect();
+      // offset* ignores transforms, so this holds at any scroll position.
+      const [w, h] = [slot.offsetWidth, slot.offsetHeight];
+      const s = Math.min(w / LOGO.width, h / LOGO.height);
+      size = {
+        w: v.width,
+        h: v.height,
+        s,
+        x: slot.offsetLeft + w / 2,
+        y: slot.offsetTop + (h - LOGO.height * s) / 2 + (LOGO.y - LOGO.top) * s,
+        full: (Math.hypot(v.width, v.height) / 2 / LOGO.r) * 1.05,
+      };
+    }
+
+    function progress() {
+      const distance = (stage.offsetHeight - view.offsetHeight) * 0.75;
+      const top = parseFloat(getComputedStyle(view).top) || 0;
+      const p = Math.min(1, Math.max(0, (top - stage.getBoundingClientRect().top) / distance));
+      return still.matches ? Math.round(p) : p;
+    }
+
+    function draw() {
+      queued = false;
+      const { w, h, s, x, y, full } = size;
+      const p = progress();
+      const scale = s * (full / s) ** p * opening;
+      const cx = x + (w / 2 - x) * p;
+      const cy = y + (h / 2 - y) * p;
+      const field = `M0 0H${w}V${h}H0Z`;
+      const depth = scale * 7;
+      front.style.clipPath = `path(evenodd, "${field}${hole(cx, cy, scale)}")`;
+      edge.style.clipPath = `path(evenodd, "${field}${hole(cx + depth, cy + depth, scale)}")`;
+      front.style.visibility = edge.style.visibility = p === 1 ? "hidden" : "";
+      view.style.setProperty("--p", p.toFixed(4));
+      // The names stay in the middle until the hole is wide enough to show the left edge.
+      const q = Math.max(0, (p - 0.5) / 0.5);
+      view.style.setProperty("--q", (q * q * (3 - 2 * q)).toFixed(4));
+      stage.toggleAttribute("data-inside", p > 0.95);
+    }
+    const queue = () => {
+      if (!queued) requestAnimationFrame(draw);
+      queued = true;
+    };
+
+    stage.classList.add("is-live");
+    measure();
+    draw();
+    addEventListener("scroll", queue, { passive: true });
+    new ResizeObserver(() => {
+      measure();
+      queue();
+    }).observe(view);
+    // The keyhole's place depends on the headline's height, which changes when the font arrives.
+    document.fonts?.ready.then(() => {
+      measure();
+      queue();
+    });
+    still.addEventListener("change", queue);
+
+    // The keyhole opens once, when the page is opened at the top.
+    if (!still.matches && scrollY < 10) {
+      const start = performance.now();
+      const open = (now) => {
+        const t = Math.min(1, Math.max(0, (now - start) / 900));
+        opening = 0.02 + 0.98 * (1 - (1 - t) ** 4);
+        draw();
+        if (t < 1) requestAnimationFrame(open);
+      };
+      requestAnimationFrame(open);
+    }
+
+    // Like looking through a real keyhole: moving to one side shows more of the other.
+    view.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || still.matches) return;
+      view.style.setProperty("--look", (0.5 - e.clientX / innerWidth).toFixed(3));
+    });
+
+    const enter = (behavior) => {
+      const end = stage.offsetTop + (stage.offsetHeight - view.offsetHeight) * 0.85 - parseFloat(getComputedStyle(view).top);
+      scrollTo({ top: end, behavior });
+    };
+    rows.addEventListener("click", () => {
+      if (!stage.hasAttribute("data-inside")) enter(still.matches ? "auto" : "smooth");
+    });
+
+    const buttons = [...stage.querySelectorAll("[data-show]")];
+    for (const button of buttons) {
+      button.addEventListener("focus", () => {
+        if (!stage.hasAttribute("data-inside")) enter("auto");
+      });
+      button.addEventListener("click", () => {
+        const show = button.dataset.show;
+        let shown = 0;
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+        for (const row of rows.children) {
+          const on = show === "all" || row.dataset.account === show;
+          row.toggleAttribute("data-off", !on);
+          row.toggleAttribute("inert", !on);
+          shown += on;
+        }
+        rows.style.setProperty("--n", shown);
+      });
+    }
+  })();
+</script>
+
+<style>
+  .stage {
+    --head: 4rem;
+    --h: calc(100svh - var(--head));
+    --bar: 4.5rem;
+    --p: 1;
+    --q: 1;
+    --look: 0;
+    --gutter: clamp(1.25rem, 3vw, 3rem);
+    color: var(--color-ink);
+  }
+  .stage.is-live {
+    height: calc(var(--h) * 2.5);
+  }
+  .view {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .is-live .view {
+    position: sticky;
+    top: var(--head);
+    display: block;
+    height: var(--h);
+  }
+  .is-live .edge,
+  .is-live .front {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The list behind the keyhole */
+  .vault {
+    display: flex;
+    flex-direction: column;
+    height: var(--h);
+    background: var(--color-ink);
+  }
+  .rows {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .row {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-height: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: flex-grow 0.5s var(--ease-out-expo);
+  }
+  .row[data-off] {
+    flex-grow: 0.00001;
+  }
+  /* From the middle of the keyhole to the left edge of the list as --q goes from 0 to 1. */
+  .row-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: min(calc((var(--h) - var(--bar)) / var(--n) * 0.92), 22cqw);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    /* The font sits high in its line box. */
+    padding-bottom: 0.12em;
+    transform: translateX(
+      calc((1 - var(--q)) * (50cqw - 50% + var(--look) * 7cqw) + var(--q) * var(--gutter))
+    );
+    transition: font-size 0.5s var(--ease-out-expo);
+  }
+  .row-account {
+    position: absolute;
+    right: var(--gutter);
+    font-weight: 600;
+    opacity: calc(var(--q) * 3 - 2);
+  }
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--bar);
+    /* Below the screen while looking through the keyhole. */
+    margin-bottom: calc((var(--q) - 1) * var(--bar));
+    padding-inline: var(--gutter);
+    color: #fff;
+    font-weight: 500;
+  }
+  .bar p {
+    display: none;
+  }
+  .chips {
+    display: flex;
+    gap: 0.375rem;
+    width: 100%;
+  }
+  .chips button {
+    flex: 1;
+    min-height: 2.75rem;
+    padding-inline: 0.375rem;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--c);
+    transition: background-color 0.2s;
+  }
+  .chips button:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .chips button[aria-pressed="true"] {
+    background: var(--c);
+    color: var(--color-ink);
+  }
+
+  /* The thickness of the field, seen at the top left of the hole */
+  .edge {
+    background: var(--color-brand-800);
+    pointer-events: none;
+  }
+
+  /* The field */
+  .front {
+    display: grid;
+    grid-template: "one" auto "slot" minmax(0, 1fr) "every" auto "lead" auto "cta" auto / 100%;
+    min-height: var(--h);
+    padding: 1.25rem var(--gutter) 1.5rem;
+    background: var(--color-brand-500);
+    color: #fff;
+  }
+  .front h1 {
+    display: contents;
+  }
+  .line {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.74;
+    letter-spacing: -0.035em;
+    container-type: inline-size;
+  }
+  .line > span {
+    display: block;
+    padding-bottom: 0.14em;
+    font-size: min(19.5cqw, 13svh);
+    white-space: nowrap;
+  }
+  .line--one {
+    grid-area: one;
+  }
+  .line--every {
+    grid-area: every;
+  }
+  .line br {
+    display: none;
+  }
+  .slot {
+    grid-area: slot;
+    margin-block: 0.75rem 1rem;
+  }
+  /* Without JavaScript there is no hole: show the logo's plain white keyhole instead. */
+  .stage:not(.is-live) .slot {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='179 139 154 271'%3E%3Cpath fill='%23fff' d='M298 280 320 410H192L214 280A77 77 0 1 1 298 280Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .lead {
+    grid-area: lead;
+    max-width: 27rem;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .cta {
+    grid-area: cta;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1rem;
+  }
+  .line--one,
+  .lead {
+    transform: translateX(calc(var(--p) * -45cqw));
+  }
+  .line--every,
+  .cta {
+    transform: translateX(calc(var(--p) * 45cqw));
+  }
+  .stage:not(.is-live) :is(.line, .lead, .cta) {
+    transform: none;
+  }
+
+  @media (min-width: 36rem) and (orientation: landscape) {
+    .front {
+      grid-template: "one slot every" minmax(0, 1fr) "lead slot cta" auto / minmax(0, 1fr) auto minmax(0, 1fr);
+      column-gap: clamp(1.5rem, 3.5vw, 4rem);
+      padding-block: clamp(1.5rem, 5svh, 3.5rem);
+    }
+    .line {
+      align-self: center;
+    }
+    .line br {
+      display: inline;
+    }
+    .line > span {
+      font-size: min(30cqw, 30svh);
+    }
+    .slot {
+      height: 100%;
+      max-width: 32vw;
+      aspect-ratio: 154 / 271;
+      margin: 0;
+    }
+    .lead {
+      margin-top: 0;
+      font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+    }
+    .cta {
+      align-self: end;
+      margin-top: 0;
+    }
+    .bar p {
+      display: block;
+    }
+    .chips {
+      width: auto;
+    }
+    .chips button {
+      padding-inline: 1.125rem;
+      font-size: 1rem;
+    }
+    .row-account {
+      font-size: 1.125rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    .row-name {
+      transition: none;
+    }
+  }
+</style>

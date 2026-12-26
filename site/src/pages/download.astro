@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import FeatureTable from "../components/FeatureTable.astro";
 import PlatformIcon from "../components/PlatformIcon.astro";
 import StatusPill from "../components/StatusPill.astro";
 import GitHubMark from "../components/GitHubMark.astro";
@@ -25,18 +27,11 @@ const sections = platforms.map((p) => {
 ---
 
 <Base title="Download" description="Download Multiwarden for your browser, Android and more.">
-  <section class="relative isolate overflow-hidden">
-    <div class="grid-lines pointer-events-none absolute inset-0 -z-10"></div>
-    <div class="container-page pt-16 pb-10 text-center sm:pt-24">
-      <p class="eyebrow">Download</p>
-      <h1 class="mt-3 text-5xl font-semibold tracking-[-0.03em] text-balance sm:text-6xl">Get Multiwarden</h1>
-      <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-zinc-600 dark:text-zinc-400">
-        Free and open source. Pick your platform, sign in to your Bitwarden accounts, and unlock them all.
-      </p>
-    </div>
-  </section>
+  <PageHead title="Get Multiwarden.">
+    Free and open source. Pick your platform, sign in to your Bitwarden accounts, and unlock them all.
+  </PageHead>
 
-  <div class="container-page max-w-4xl pb-16">
+  <div class="container-page pt-14">
     <div class="flex flex-col gap-4" data-platforms>
       {
         sections.map((p) => (
@@ -48,7 +43,7 @@ const sections = platforms.map((p) => {
           >
             <div class="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
               <div class="flex shrink-0 items-center gap-4">
-                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
+                <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white dark:bg-white dark:text-ink">
                   <PlatformIcon id={p.id} class="size-5" />
                 </span>
                 <div class="min-w-0">
@@ -173,6 +168,11 @@ const sections = platforms.map((p) => {
     <p class="pt-8 text-center text-sm text-zinc-500">
       Looking for an older version? See <a class="text-brand-600 underline underline-offset-2 dark:text-brand-400" href="/releases/">all releases</a>.
     </p>
+
+    <section id="features" class="scroll-mt-24 pt-24">
+      <h2 class="display mb-8 text-6xl sm:text-7xl">What works where.</h2>
+      <FeatureTable />
+    </section>
   </div>
 </Base>
 

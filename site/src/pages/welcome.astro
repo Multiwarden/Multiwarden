@@ -3,6 +3,7 @@
 // Keep every step in line with what the extension does today; the UI names quoted here
 // ("Manage accounts", "Add account", "Combined", Settings → Multiwarden) are the extension's own.
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import Pin from "@lucide/astro/icons/pin";
 import PowerOff from "@lucide/astro/icons/power-off";
@@ -54,27 +55,18 @@ const tips = [
   title="Welcome"
   description="Multiwarden is installed. Set it up in a few steps and bring all your Bitwarden accounts together."
 >
-  <section class="relative isolate overflow-hidden">
-    <div class="grid-lines pointer-events-none absolute inset-0 -z-10"></div>
-    <div class="container-page max-w-3xl pt-16 pb-12 text-center sm:pt-24">
-      <img src="/logo.png" alt="" width="64" height="64" class="mx-auto size-16 rounded-2xl shadow-xl shadow-brand-500/20" />
-      <p class="eyebrow mt-8">Multiwarden is installed</p>
-      <h1 class="mt-3 text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
-        All your vaults, <span class="text-gradient">working as one.</span>
-      </h1>
-      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-600 dark:text-zinc-400">
-        A few steps and every account you unlock takes part in autofill, saving and passkeys, at the same time.
-      </p>
-    </div>
-  </section>
+  <PageHead title="You’re in.">
+    Multiwarden is installed. A few steps and every account you unlock takes part in autofill, saving and passkeys,
+    at the same time.
+  </PageHead>
 
-  <section class="container-page max-w-4xl">
+  <section class="container-page pt-14">
     <ol class="grid gap-4 sm:grid-cols-2">
       {
         steps.map((s, i) => (
           <li class="card relative p-7" data-reveal>
             <div class="flex items-center gap-3">
-              <span class="grid size-11 place-items-center rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
+              <span class="grid size-11 place-items-center rounded-full bg-ink text-white dark:bg-white dark:text-ink">
                 <s.icon class="size-5" />
               </span>
               <span class="text-sm font-semibold text-zinc-400 dark:text-zinc-500">Step {i + 1}</span>
@@ -87,10 +79,9 @@ const tips = [
     </ol>
   </section>
 
-  <section class="container-page max-w-4xl pt-20">
+  <section class="container-page pt-20">
     <div class="max-w-xl" data-reveal>
-      <p class="eyebrow">Good to know</p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-tight">Make it yours.</h2>
+      <h2 class="display text-6xl">Make it yours.</h2>
     </div>
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
       {

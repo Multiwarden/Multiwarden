@@ -1,4 +1,4 @@
-// What works where, for the home page. Mirrors the parity table in ../spec/parity.md: update both
+// What works where, for the download page. Mirrors the parity table in ../spec/parity.md: update both
 // in the same pull request when a status changes.
 //
 // true: released · "soon": in progress · false: planned · null: doesn't apply to the platform.
