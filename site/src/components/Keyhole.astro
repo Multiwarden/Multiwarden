@@ -122,6 +122,8 @@ import { accounts, logins } from "../data/accounts";
       edge.style.clipPath = `path(evenodd, "${field}${hole(cx + depth, cy + depth, scale)}")`;
       front.style.visibility = edge.style.visibility = p === 1 ? "hidden" : "";
       view.style.setProperty("--p", p.toFixed(4));
+      // The edge covers the left of the hole, so the middle of what you see is half its depth over.
+      view.style.setProperty("--middle", `${(s * 3.5).toFixed(1)}px`);
       // The entries stay in the middle until the hole is wide enough to show the left edge.
       const q = Math.max(0, (p - 0.5) / 0.5);
       view.style.setProperty("--q", (q * q * (3 - 2 * q)).toFixed(4));
@@ -202,6 +204,7 @@ import { accounts, logins } from "../data/accounts";
     --p: 1;
     --q: 1;
     --look: 0;
+    --middle: 0px;
     --gutter: clamp(1.25rem, 3vw, 3rem);
     color: var(--color-ink);
   }
@@ -247,10 +250,10 @@ import { accounts, logins } from "../data/accounts";
     --entry-actions: calc(var(--q) * 3 - 2);
     /* From the middle of the keyhole to the left of its card as --q goes from 0 to 1. */
     --entry-move: translateX(
-        calc((1 - var(--q)) * (50cqw - var(--edge) - 50% + var(--look) * 7cqw) + var(--q) * 0.9em)
+        calc((1 - var(--q)) * (50cqw - var(--edge) - 50% + var(--middle) + var(--look) * 7cqw) + var(--q) * 0.9em)
       )
       scale(calc(var(--peek) + (1 - var(--peek)) * var(--q)));
-    --peek: 0.85;
+    --peek: 0.72;
     flex: 1 1 0;
     min-height: 0;
     overflow: hidden;
@@ -424,7 +427,7 @@ import { accounts, logins } from "../data/accounts";
       margin-top: 0;
     }
     .row {
-      --peek: 1;
+      --peek: 0.9;
     }
     .bar p {
       display: block;

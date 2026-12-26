@@ -1,4 +1,5 @@
-// The made-up accounts and logins behind the keyhole on the home page.
+// The made-up accounts and logins behind the keyhole on the home page. The addresses use domains
+// that are reserved for examples (example.com, example.edu) or for sample companies (contoso.com).
 
 // Every account has an avatar in its own shade of the Multiwarden indigo. As in the apps, each
 // login carries the avatar of its account.
@@ -15,14 +16,14 @@ export type Account = (typeof accounts)[number];
 export type LogoId = "github" | "netflix" | "figma" | "gmail" | "slack" | "airbnb" | "notion" | "paypal" | "spotify";
 
 export const logins: { name: string; username: string; logo: LogoId; account: Account["id"] }[] = [
-  { name: "GitHub", username: "samdevries", logo: "github", account: "personal" },
-  { name: "GitHub", username: "sam-studiolumen", logo: "github", account: "work" },
-  { name: "Netflix", username: "familydevries", logo: "netflix", account: "family" },
-  { name: "Figma", username: "s.devries", logo: "figma", account: "school" },
-  { name: "Gmail", username: "samdevries", logo: "gmail", account: "personal" },
-  { name: "Slack", username: "sam", logo: "slack", account: "work" },
-  { name: "Airbnb", username: "familydevries", logo: "airbnb", account: "family" },
-  { name: "Notion", username: "s.devries", logo: "notion", account: "school" },
-  { name: "PayPal", username: "samdevries", logo: "paypal", account: "personal" },
-  { name: "Spotify", username: "familydevries", logo: "spotify", account: "family" },
+  { name: "GitHub", username: "alex@example.com", logo: "github", account: "personal" },
+  { name: "GitHub", username: "alex@contoso.com", logo: "github", account: "work" },
+  { name: "Netflix", username: "family@example.com", logo: "netflix", account: "family" },
+  { name: "Figma", username: "alex@example.edu", logo: "figma", account: "school" },
+  { name: "Gmail", username: "alex@example.com", logo: "gmail", account: "personal" },
+  { name: "Slack", username: "alex@contoso.com", logo: "slack", account: "work" },
+  { name: "Airbnb", username: "family@example.com", logo: "airbnb", account: "family" },
+  { name: "Notion", username: "alex@example.edu", logo: "notion", account: "school" },
+  { name: "PayPal", username: "alex@example.com", logo: "paypal", account: "personal" },
+  { name: "Spotify", username: "family@example.com", logo: "spotify", account: "family" },
 ];
