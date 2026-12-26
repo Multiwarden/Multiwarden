@@ -26,8 +26,8 @@ remembered accounts in `apps/browser/src/autofill/multiwarden/last-account.ts`.
 
 ### Android
 
-The Autofill save request and, later, Credential Manager's save flow. Planned after
-[`multi-account-autofill`](multi-account-autofill.md).
+The app's save screen has "Save to account", which starts at the account last used for the website
+or app. The remembered accounts are in `MultiwardenSaveAccounts`, with hashed keys.
 
 ### Desktop
 

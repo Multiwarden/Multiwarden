@@ -22,6 +22,9 @@ Above the popup's item list, together with the sort button
 
 ### Android
 
+Above the vault. The vault's home screen shows groups instead of one list, so a chip opens its
+folder, and going back shows all items again.
+
 ### Desktop
 
 Not needed: the desktop app already lists folders in its side navigation.

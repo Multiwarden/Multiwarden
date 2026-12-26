@@ -26,8 +26,9 @@ Hooks in `fido2-authenticator.service.ts`, `fido2-client.service.ts`,
 
 ### Android
 
-Through Android's Credential Manager provider. Planned after
-[`multi-account-autofill`](multi-account-autofill.md).
+Through Android's Credential Manager provider (Android 14 and later), for passkeys and passwords.
+Each entry names its account, and signing in happens in that account
+([android#37](https://github.com/multiwarden/android/pull/37)).
 
 ### Desktop
 
