@@ -1,0 +1,28 @@
+---
+// The round avatar the apps show next to every item in the combined vault.
+import type { Account } from "../data/accounts";
+
+interface Props {
+  account: Account;
+}
+const { account } = Astro.props;
+---
+
+<span class="avatar" style={`background:${account.colour};color:${account.text}`} aria-hidden="true"><span>{account.initials}</span></span>
+
+<style>
+  /* Sized by the font size around it. */
+  .avatar {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 99px;
+    line-height: 1;
+  }
+  .avatar span {
+    font-size: 0.62em;
+    font-weight: 500;
+  }
+</style>

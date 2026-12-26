@@ -53,6 +53,12 @@ The site is a static [Astro](https://astro.build) project in `site/`, styled wit
 It has a homepage, a download page per platform, a combined release timeline, the privacy
 policy and the welcome page (`/welcome/`) that the browser extension opens after it is installed.
 
+The design has one idea: the logo's keyhole, with every vault behind it. The colours are the
+Multiwarden indigo and its tints, the same as in the apps (`site/src/styles/global.css`). Behind the
+keyhole are vault entries as the apps show them (`site/src/components/VaultEntry.astro`), with the
+services' own icons (`site/src/logos/`) and example data from `site/src/data/accounts.ts`. Headlines
+are set in Darker Grotesque, everything else in Inter; both are self-hosted.
+
 ```sh
 cd site
 npm install
