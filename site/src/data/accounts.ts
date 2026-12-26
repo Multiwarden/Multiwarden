@@ -16,14 +16,14 @@ export type Account = (typeof accounts)[number];
 export type LogoId = "github" | "netflix" | "figma" | "gmail" | "slack" | "airbnb" | "notion" | "paypal" | "spotify";
 
 export const logins: { name: string; username: string; logo: LogoId; account: Account["id"] }[] = [
-  { name: "GitHub", username: "alex@example.com", logo: "github", account: "personal" },
-  { name: "GitHub", username: "alex@contoso.com", logo: "github", account: "work" },
+  { name: "GitHub", username: "michiel@example.com", logo: "github", account: "personal" },
+  { name: "GitHub", username: "michiel@contoso.com", logo: "github", account: "work" },
   { name: "Netflix", username: "family@example.com", logo: "netflix", account: "family" },
-  { name: "Figma", username: "alex@example.edu", logo: "figma", account: "school" },
-  { name: "Gmail", username: "alex@example.com", logo: "gmail", account: "personal" },
-  { name: "Slack", username: "alex@contoso.com", logo: "slack", account: "work" },
+  { name: "Figma", username: "michiel@example.edu", logo: "figma", account: "school" },
+  { name: "Gmail", username: "michiel@example.com", logo: "gmail", account: "personal" },
+  { name: "Slack", username: "michiel@contoso.com", logo: "slack", account: "work" },
   { name: "Airbnb", username: "family@example.com", logo: "airbnb", account: "family" },
-  { name: "Notion", username: "alex@example.edu", logo: "notion", account: "school" },
-  { name: "PayPal", username: "alex@example.com", logo: "paypal", account: "personal" },
+  { name: "Notion", username: "michiel@example.edu", logo: "notion", account: "school" },
+  { name: "PayPal", username: "michiel@example.com", logo: "paypal", account: "personal" },
   { name: "Spotify", username: "family@example.com", logo: "spotify", account: "family" },
 ];
