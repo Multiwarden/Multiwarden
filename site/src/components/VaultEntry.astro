@@ -1,0 +1,101 @@
+---
+// One login as the apps show it in the combined vault: the site's icon, the name with the avatar of
+// its account, the username, and the open, copy and more buttons. Follows the extension's item list
+// (vault-list-items-container and bit-item in multiwarden/clients, light theme). Everything is in
+// em, so the entry grows with its font size. The buttons are part of the picture and do nothing.
+import ServiceLogo from "./ServiceLogo.astro";
+import AccountAvatar from "./AccountAvatar.astro";
+import ExternalLink from "@lucide/astro/icons/square-arrow-out-up-right";
+import Copy from "@lucide/astro/icons/copy";
+import More from "@lucide/astro/icons/ellipsis-vertical";
+import { accounts, type LogoId, type Account } from "../data/accounts";
+
+interface Props {
+  name: string;
+  username: string;
+  logo: LogoId;
+  account: Account["id"];
+}
+const { name, username, logo, account: accountId } = Astro.props;
+const account = accounts.find((a) => a.id === accountId)!;
+---
+
+<div class="entry">
+  <div class="entry-main">
+    <ServiceLogo id={logo} class="entry-icon" />
+    <div>
+      <p class="entry-name">
+        {name}
+        <span class="entry-avatar"><AccountAvatar account={account} /></span>
+        <span class="sr-only">, {account.name}</span>
+      </p>
+      <p class="entry-username">{username}</p>
+    </div>
+  </div>
+  <div class="entry-actions" aria-hidden="true">
+    <ExternalLink class="entry-open" />
+    <Copy />
+    <More />
+  </div>
+</div>
+
+<style>
+  .entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-zinc-200);
+    border-radius: min(0.6em, 1.25rem);
+    background: #fff;
+    color: var(--color-zinc-900);
+    white-space: nowrap;
+  }
+  .entry-main {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.85em;
+    transform: var(--entry-move);
+  }
+  .entry-main :global(.entry-icon) {
+    flex: none;
+    width: 1.75em;
+    height: 1.75em;
+  }
+  .entry-name {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .entry-avatar {
+    display: inline-flex;
+    font-size: 0.72em;
+    letter-spacing: 0;
+  }
+  .entry-username {
+    color: var(--color-zinc-500);
+    font-size: 0.8em;
+    line-height: 1.3;
+  }
+  .entry-actions {
+    display: flex;
+    flex: none;
+    gap: 0.9em;
+    padding-right: 0.9em;
+    opacity: var(--entry-actions, 1);
+  }
+  .entry-actions :global(svg) {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  @media (max-width: 36rem) {
+    .entry-actions :global(.entry-open) {
+      display: none;
+    }
+  }
+</style>

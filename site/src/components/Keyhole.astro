@@ -6,11 +6,9 @@
 // The field and its text are one layer with a `clip-path` hole, so the hole also cuts the text
 // away as it grows. Without JavaScript the field and the list are two plain blocks. With reduced
 // motion the field disappears in one step instead of growing.
-import ServiceLogo from "./ServiceLogo.astro";
+import AccountAvatar from "./AccountAvatar.astro";
+import VaultEntry from "./VaultEntry.astro";
 import { accounts, logins } from "../data/accounts";
-
-const colour = Object.fromEntries(accounts.map((a) => [a.id, a.colour]));
-const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
 ---
 
 <section class="stage" data-stage>
@@ -19,9 +17,8 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       <ul class="rows" data-rows style={`--n:${logins.length}`} aria-label="Example logins from four accounts">
         {
           logins.map((l) => (
-            <li class="row" data-account={l.account} style={`background:${colour[l.account]}`}>
-              <span class="row-name"><ServiceLogo id={l.logo} name={l.name} /></span>
-              <span class="row-account">{label[l.account]}</span>
+            <li class="row" data-account={l.account}>
+              <VaultEntry {...l} />
             </li>
           ))
         }
@@ -29,10 +26,18 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       <div class="bar">
         <p>Every account you unlock, in one list. Or one at a time.</p>
         <div class="chips" role="group" aria-label="Show logins from">
-          <button type="button" data-show="all" aria-pressed="true" style="--c:var(--color-brand-500);--on:#fff">All</button>
+          <button type="button" data-show="all" aria-pressed="true">
+            <span class="chip-avatars">
+              {accounts.slice(0, 2).map((a) => <AccountAvatar account={a} />)}
+            </span>
+            Combined
+          </button>
           {
             accounts.map((a) => (
-              <button type="button" data-show={a.id} aria-pressed="false" style={`--c:${a.colour}`}>
+              <button type="button" data-show={a.id} aria-pressed="false">
+                <span class="chip-avatars">
+                  <AccountAvatar account={a} />
+                </span>
                 {a.name}
               </button>
             ))
@@ -45,8 +50,8 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
 
     <div class="front" data-front>
       <h1>
-        <span class="line line--one"><span>One <br />keyhole. </span></span>
-        <span class="line line--every"><span>Every <br />vault.</span></span>
+        <span class="line line--start"><span>All your <br />vaults, </span></span>
+        <span class="line line--end"><span>working <br />as one.</span></span>
       </h1>
       <div class="slot" data-slot></div>
       <p class="lead">
@@ -117,7 +122,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       edge.style.clipPath = `path(evenodd, "${field}${hole(cx + depth, cy + depth, scale)}")`;
       front.style.visibility = edge.style.visibility = p === 1 ? "hidden" : "";
       view.style.setProperty("--p", p.toFixed(4));
-      // The logos stay in the middle until the hole is wide enough to show the left edge.
+      // The entries stay in the middle until the hole is wide enough to show the left edge.
       const q = Math.max(0, (p - 0.5) / 0.5);
       view.style.setProperty("--q", (q * q * (3 - 2 * q)).toFixed(4));
       stage.toggleAttribute("data-inside", p > 0.95);
@@ -227,44 +232,38 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
     display: flex;
     flex-direction: column;
     height: var(--h);
-    background: var(--color-ink);
+    background: var(--color-brand-200);
   }
   .rows {
+    --edge: 0.625rem;
+    --gap: clamp(0.375rem, 0.9svh, 0.625rem);
     display: flex;
     flex: 1;
     flex-direction: column;
     min-height: 0;
+    padding: calc(var(--edge) - var(--gap) / 2) var(--edge);
   }
   .row {
-    position: relative;
-    display: flex;
+    --entry-actions: calc(var(--q) * 3 - 2);
+    /* From the middle of the keyhole to the left of its card as --q goes from 0 to 1. */
+    --entry-move: translateX(
+        calc((1 - var(--q)) * (50cqw - var(--edge) - 50% + var(--look) * 7cqw) + var(--q) * 0.9em)
+      )
+      scale(calc(var(--peek) + (1 - var(--peek)) * var(--q)));
+    --peek: 0.85;
     flex: 1 1 0;
-    align-items: center;
     min-height: 0;
     overflow: hidden;
-    white-space: nowrap;
-    transition: flex-grow 0.5s var(--ease-out-expo);
+    padding-block: calc(var(--gap) / 2);
+    font-size: min(calc((var(--h) - var(--bar)) / var(--n) * 0.3), 5.6cqw);
+    transition-property: flex-grow, font-size, padding;
+    transition-duration: 0.5s;
+    transition-timing-function: var(--ease-out-expo);
   }
   .row[data-off] {
     flex-grow: 0.00001;
-  }
-  /* From the middle of the keyhole to the left edge of the list as --q goes from 0 to 1. */
-  .row-name {
-    --peek: 0.7;
-    transform: translateX(
-        calc((1 - var(--q)) * (50cqw - 50% + var(--look) * 7cqw) + var(--q) * var(--gutter))
-      )
-      scale(calc(var(--peek) + (1 - var(--peek)) * var(--q)));
-  }
-  .row-name :global(.logo) {
-    height: min(calc((var(--h) - var(--bar)) / var(--n) * 0.58 * var(--size)), calc(62cqw / var(--ratio)));
-    transition: height 0.5s var(--ease-out-expo);
-  }
-  .row-account {
-    position: absolute;
-    right: var(--gutter);
-    font-weight: 600;
-    opacity: calc(var(--q) * 3 - 2);
+    padding-block: 0;
+    visibility: hidden;
   }
   .bar {
     display: flex;
@@ -276,6 +275,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
     /* Below the screen while looking through the keyhole. */
     margin-bottom: calc((var(--q) - 1) * var(--bar));
     padding-inline: var(--gutter);
+    background: var(--color-ink);
     color: #fff;
     font-weight: 500;
   }
@@ -288,12 +288,16 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
     width: 100%;
   }
   .chips button {
+    display: flex;
     flex: 1;
-    min-height: 2.75rem;
-    padding-inline: 0.375rem;
-    border-radius: 99px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    border-radius: 0.75rem;
     cursor: pointer;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     transition: background-color 0.2s;
   }
@@ -301,8 +305,17 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
     background: rgb(255 255 255 / 0.12);
   }
   .chips button[aria-pressed="true"] {
-    background: var(--c);
-    color: var(--on, var(--color-ink));
+    background: rgb(255 255 255 / 0.2);
+  }
+  .chip-avatars {
+    display: flex;
+  }
+  /* The darkest avatar would disappear against the bar. */
+  .chip-avatars > :global(*) {
+    box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  }
+  .chip-avatars > :global(* + *) {
+    margin-left: -0.5em;
   }
 
   /* The thickness of the field, seen at the top left of the hole */
@@ -314,7 +327,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
   /* The field */
   .front {
     display: grid;
-    grid-template: "one" auto "slot" minmax(0, 1fr) "every" auto "lead" auto "cta" auto / 100%;
+    grid-template: "start" auto "slot" minmax(0, 1fr) "end" auto "lead" auto "cta" auto / 100%;
     min-height: var(--h);
     padding: 1.25rem var(--gutter) 1.5rem;
     background: var(--color-brand-500);
@@ -333,14 +346,14 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
   .line > span {
     display: block;
     padding-bottom: 0.14em;
-    font-size: min(19.5cqw, 13svh);
+    font-size: min(16.1cqw, 13svh);
     white-space: nowrap;
   }
-  .line--one {
-    grid-area: one;
+  .line--start {
+    grid-area: start;
   }
-  .line--every {
-    grid-area: every;
+  .line--end {
+    grid-area: end;
   }
   .line br {
     display: none;
@@ -369,11 +382,11 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
     gap: 0.625rem;
     margin-top: 1rem;
   }
-  .line--one,
+  .line--start,
   .lead {
     transform: translateX(calc(var(--p) * -45cqw));
   }
-  .line--every,
+  .line--end,
   .cta {
     transform: translateX(calc(var(--p) * 45cqw));
   }
@@ -383,7 +396,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
 
   @media (min-width: 36rem) and (orientation: landscape) {
     .front {
-      grid-template: "one slot every" minmax(0, 1fr) "lead slot cta" auto / minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template: "start slot end" minmax(0, 1fr) "lead slot cta" auto / minmax(0, 1fr) auto minmax(0, 1fr);
       column-gap: clamp(1.5rem, 3.5vw, 4rem);
       padding-block: clamp(1.5rem, 5svh, 3.5rem);
     }
@@ -410,7 +423,7 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       align-self: end;
       margin-top: 0;
     }
-    .row-name {
+    .row {
       --peek: 1;
     }
     .bar p {
@@ -420,16 +433,16 @@ const label = Object.fromEntries(accounts.map((a) => [a.id, a.name]));
       width: auto;
     }
     .chips button {
-      padding-inline: 1.125rem;
+      flex-direction: row;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding-inline: 0.875rem;
+      border-radius: 99px;
       font-size: 1rem;
-    }
-    .row-account {
-      font-size: 1.125rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .row,
-    .row-name :global(.logo) {
+    .row {
       transition: none;
     }
   }
