@@ -10,7 +10,7 @@ import { getReleases, latestFor } from "../lib/releases";
 const releases = await getReleases();
 const chromeStore = platforms.find((p) => p.id === "browser")?.stores.find((s) => s.label === "Chrome Web Store");
 
-const colours = { browser: "bg-white", android: "bg-brand-100", desktop: "bg-brand-200", ios: "bg-brand-300" };
+const colours = { browser: "bg-tint-0", android: "bg-tint-1", desktop: "bg-tint-2", ios: "bg-tint-3" };
 const platformRows = platforms.map((p) => ({ ...p, release: latestFor(releases, p.id) }));
 
 // What people should know before they trust a password manager with their accounts.
@@ -54,12 +54,12 @@ const facts = [
   </Keyhole>
 
   <!-- The real extension UI -->
-  <section id="features" class="grid scroll-mt-16 text-ink lg:grid-cols-2">
-    <div class="demo-field bg-brand-100">
+  <section id="features" class="grid scroll-mt-16 text-on-tint lg:grid-cols-2">
+    <div class="demo-field bg-tint-1">
       <h2 class="display">Click a login field. Every account answers.</h2>
       <div class="demo-visual"><InlineMenuDemo /></div>
     </div>
-    <div class="demo-field bg-brand-200">
+    <div class="demo-field bg-tint-2">
       <h2 class="display">Save a new login. Pick where it goes.</h2>
       <!-- The account menu hangs below the bar. -->
       <div class="demo-visual"><div class="pb-20"><SaveBarDemo /></div></div>
@@ -67,7 +67,7 @@ const facts = [
   </section>
 
   <!-- Facts -->
-  <section class="bg-ink py-20 text-white sm:py-28">
+  <section class="bg-ink py-20 text-white sm:py-28 dark:bg-zinc-950">
     <dl class="field-page">
       {
         facts.map((f) => (
@@ -88,7 +88,7 @@ const facts = [
   </section>
 
   <!-- Download -->
-  <section aria-labelledby="get" class="bg-ink text-ink">
+  <section aria-labelledby="get" class="bg-ink text-on-tint">
     <h2 id="get" class="sr-only">Get Multiwarden</h2>
     <ul>
       {

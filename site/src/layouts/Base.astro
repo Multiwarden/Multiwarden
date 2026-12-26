@@ -58,7 +58,12 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
           saved = localStorage.getItem("theme");
         } catch {}
         const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        window.setTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          // The browser's own bar follows the header (--field in global.css).
+          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#1c1a48" : "#5e5feb";
+        };
+        window.setTheme(dark ? "dark" : "light");
       })();
     </script>
   </head>
@@ -70,7 +75,7 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
     >
 
     <header
-      class="vt-header sticky top-0 z-40 bg-brand-500 text-white"
+      class="vt-header sticky top-0 z-40 bg-field text-white"
     >
       <nav class="field-page flex h-16 items-center gap-6" aria-label="Main">
         <a href="/" class="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
@@ -182,11 +187,10 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
       </div>
     </footer>
 
-    <script>
-      const root = document.documentElement;
-      document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
+    <script is:inline>
+      document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        window.setTheme(next);
         try {
           localStorage.setItem("theme", next);
         } catch {}

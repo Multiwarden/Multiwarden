@@ -1,8 +1,9 @@
 ---
 // The extension's save-login bar with Multiwarden's account picker open.
 // real/save-bar.html and real/save-bar.css were rendered from the extension's own notification
-// components (apps/browser/src/autofill/content/components in multiwarden/clients, light theme)
+// components (apps/browser/src/autofill/content/components in multiwarden/clients)
 // with two unlocked accounts, then scoped under .mw-savebar. The header icon is Multiwarden's logo.
+// The colours are variables, set below to those of the extension's light and dark themes.
 import html from "./real/save-bar.html?raw";
 import "./real/save-bar.css";
 ---
@@ -15,12 +16,37 @@ import "./real/save-bar.css";
 
 <style is:global>
   .mw-savebar {
+    --background: #fff;
+    --background-alt: #f4f4f5;
+    --text: #18181b;
+    --muted: #71717a;
+    --contrast: #fff;
+    --line: #a1a1aa;
+    --primary: #4c46dd;
+    --primary-strong: #3f38c2;
+    --primary-soft: #e2e2fd;
+    --secondary: #71717a;
+    --secondary-strong: #3f3f46;
+    --secondary-soft: #e4e4e7;
     width: 400px;
     max-width: 100%;
     margin-right: auto;
     margin-left: auto;
     font-family: Inter, "Inter Variable", sans-serif;
     text-align: left;
+  }
+  [data-theme="dark"] .mw-savebar {
+    --background: #18181b;
+    --background-alt: #09090b;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --contrast: #09090b;
+    --line: #52525b;
+    --primary: #8a86f2;
+    --primary-strong: #cacafb;
+    --primary-soft: #2e2d7b;
+    --secondary-strong: #d4d4d8;
+    --secondary-soft: #27272a;
   }
   /* In the extension the bar floats at the top right of the page; here it sits in the flow. */
   .mw-savebar > div {

@@ -5,14 +5,14 @@ interface Props {
   title: string;
 }
 const { title } = Astro.props;
-const stripes = ["brand-200", "white", "brand-300", "brand-100", "brand-200", "white", "brand-300", "brand-100"];
+const stripes = [2, 0, 3, 1, 2, 0, 3, 1];
 ---
 
-<section class="relative isolate overflow-hidden bg-brand-500 text-white">
+<section class="relative isolate overflow-hidden bg-field text-white">
   <svg class="absolute top-6 right-[4%] -z-10 hidden h-[150%] md:block" viewBox="179 139 154 271" aria-hidden="true">
     <clipPath id="head-keyhole"><path d="M298 280 320 410H192L214 280A77 77 0 1 1 298 280Z"></path></clipPath>
     <g clip-path="url(#head-keyhole)">
-      {stripes.map((c, i) => <rect x="179" y={139 + i * 34} width="154" height="34.5" fill={`var(--color-${c})`} />)}
+      {stripes.map((c, i) => <rect x="179" y={139 + i * 34} width="154" height="34.5" fill={`var(--stripe-${c})`} />)}
     </g>
   </svg>
   <div class="container-page pt-14 pb-12 sm:pt-20 sm:pb-16">
@@ -20,3 +20,16 @@ const stripes = ["brand-200", "white", "brand-300", "brand-100", "brand-200", "w
     <div class="mt-5 max-w-xl text-lg text-pretty text-white"><slot /></div>
   </div>
 </section>
+
+<style>
+  section {
+    --stripe-0: var(--tint-0);
+    --stripe-1: var(--tint-1);
+    --stripe-2: var(--tint-2);
+    --stripe-3: var(--tint-3);
+  }
+  /* The darkest tint would disappear against the field. */
+  :global([data-theme="dark"]) section {
+    --stripe-0: var(--color-brand-500);
+  }
+</style>
