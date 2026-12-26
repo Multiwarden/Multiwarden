@@ -19,6 +19,8 @@ to switch accounts to find an item.
 4. Creating a new item or Send asks which account it goes into.
 5. Pages that work per account (generator, settings) show which account they use and let the
    user change it.
+6. An organization's policy that hides an item type (cards, for example) counts for the items of
+   its own members' accounts, and not for the other accounts in the list.
 
 ## Platform notes
 
@@ -41,5 +43,6 @@ deletes in its own account, and a new item or Send asks which account it goes in
 
 Same shared core; `DesktopMultiwardenPlatform` and the desktop hooks in
 `apps/desktop/src/multiwarden/` ([clients#25](https://github.com/multiwarden/clients/pull/25)).
-"Combined" is in the account switcher. Not yet: folder, organization and collection filters show
-the active account's only (rule 2).
+"Combined" is in the account switcher. The filters list every unlocked account's folders,
+organizations and collections. Bulk actions run in each item's own account; adding to a folder or
+collection needs items of one account.
