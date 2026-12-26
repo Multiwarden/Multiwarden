@@ -65,6 +65,9 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
+/** Waits before each new attempt when the GitHub API can't be reached or answers with a 5xx. */
+const retryDelays = [2_000, 5_000, 15_000];
+
 async function fetchReleases(repo: string): Promise<GitHubRelease[]> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -73,9 +76,20 @@ async function fetchReleases(repo: string): Promise<GitHubRelease[]> {
   };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-  const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers });
-  if (!res.ok) throw new Error(`GitHub API ${res.status} for ${repo} releases`);
-  return (await res.json()) as GitHubRelease[];
+  for (let attempt = 0; ; attempt++) {
+    let failure: Error;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers });
+      if (res.ok) return (await res.json()) as GitHubRelease[];
+      failure = new Error(`GitHub API ${res.status} for ${repo} releases`);
+      if (res.status < 500) attempt = retryDelays.length; // Trying again won't help.
+    } catch (error) {
+      failure = error as Error;
+    }
+    if (attempt >= retryDelays.length) throw failure;
+    console.warn(`[releases] ${failure.message}; trying again in ${retryDelays[attempt] / 1000} s.`);
+    await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+  }
 }
 
 function toRelease(platform: Platform, r: GitHubRelease): Release {
