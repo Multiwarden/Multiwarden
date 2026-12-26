@@ -1,6 +1,6 @@
 ---
 // The opening of the home page: the logo's keyhole, cut out of an indigo field, with the logins
-// of several accounts behind it. Scrolling moves through the keyhole into the list, where the
+// of several accounts gliding past behind it. Scrolling moves through the keyhole into the list, where the
 // buttons show one account at a time.
 //
 // The field and its text are one layer with a `clip-path` hole, so the hole also cuts the text
@@ -14,15 +14,17 @@ import { accounts, logins } from "../data/accounts";
 <section class="stage" data-stage>
   <div class="view" data-view>
     <div class="vault">
-      <ul class="rows" data-rows style={`--n:${logins.length}`} aria-label="Example logins from four accounts">
-        {
-          logins.map((l) => (
-            <li class="row" data-account={l.account}>
-              <VaultEntry {...l} />
-            </li>
-          ))
-        }
-      </ul>
+      <div class="reel" data-reel>
+        <ul class="rows" data-rows style={`--n:${logins.length}`} aria-label="Example logins from four accounts">
+          {
+            logins.map((l) => (
+              <li class="row" data-account={l.account}>
+                <VaultEntry {...l} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
       <div class="bar">
         <p>Every account you unlock, in one list. Or one at a time.</p>
         <div class="chips" role="group" aria-label="Show logins from">
@@ -72,6 +74,7 @@ import { accounts, logins } from "../data/accounts";
     const edge = stage.querySelector("[data-edge]");
     const slot = stage.querySelector("[data-slot]");
     const rows = stage.querySelector("[data-rows]");
+    const reel = stage.querySelector("[data-reel]");
     const still = matchMedia("(prefers-reduced-motion: reduce)");
 
     // The keyhole in the logo's own units: a circle at 256,216 with radius 77 on a wedge that
@@ -86,6 +89,7 @@ import { accounts, logins } from "../data/accounts";
     let size;
     let opening = 1;
     let queued = false;
+    let filtered = false;
 
     function measure() {
       const v = view.getBoundingClientRect();
@@ -109,6 +113,37 @@ import { accounts, logins } from "../data/accounts";
       return still.matches ? Math.round(p) : p;
     }
 
+    // The entries glide past the keyhole in a loop, with a copy of the list below the list. `turn`
+    // is how far along the loop they are, from 0 to 1. On the way in they stop, then move to the
+    // nearest end of the loop, so the list always arrives in place.
+    const LOOP = 32_000;
+    let turn = 0;
+    const copy = rows.cloneNode(true);
+    copy.removeAttribute("data-rows");
+    copy.setAttribute("aria-hidden", "true");
+    copy.classList.add("rows--copy");
+    reel.append(copy);
+
+    function place(p) {
+      const t = Math.min(1, Math.max(0, (p - 0.1) / 0.6));
+      const settled = t * t * (3 - 2 * t);
+      const at = turn + (Math.round(turn) - turn) * settled;
+      reel.style.transform = p === 1 ? "" : `translateY(${(-at * 100).toFixed(3)}%)`;
+    }
+    let before;
+    function glide(now) {
+      const p = progress();
+      if (still.matches || p === 1) {
+        before = undefined;
+        return;
+      }
+      // Stands still from p 0.1 on. A long gap, such as a hidden tab, counts as one frame.
+      if (before !== undefined) turn = (turn + (Math.min(now - before, 50) / LOOP) * Math.max(0, 1 - p / 0.1)) % 1;
+      before = now;
+      place(p);
+      requestAnimationFrame(glide);
+    }
+
     function draw() {
       queued = false;
       const { w, h, s, x, y, full } = size;
@@ -128,6 +163,13 @@ import { accounts, logins } from "../data/accounts";
       const q = Math.max(0, (p - 0.5) / 0.5);
       view.style.setProperty("--q", (q * q * (3 - 2 * q)).toFixed(4));
       stage.toggleAttribute("data-inside", p > 0.95);
+      // The keyhole always shows every account.
+      if (filtered && p < 0.9) show("all");
+      place(p);
+      if (before === undefined && p < 1 && !still.matches) {
+        before = performance.now();
+        requestAnimationFrame(glide);
+      }
     }
     const queue = () => {
       if (!queued) requestAnimationFrame(draw);
@@ -171,27 +213,28 @@ import { accounts, logins } from "../data/accounts";
       const end = stage.offsetTop + (stage.offsetHeight - view.offsetHeight) * 0.85 - parseFloat(getComputedStyle(view).top);
       scrollTo({ top: end, behavior });
     };
-    rows.addEventListener("click", () => {
+    reel.addEventListener("click", () => {
       if (!stage.hasAttribute("data-inside")) enter(still.matches ? "auto" : "smooth");
     });
 
     const buttons = [...stage.querySelectorAll("[data-show]")];
+    function show(account) {
+      let shown = 0;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.show === account));
+      for (const row of rows.children) {
+        const on = account === "all" || row.dataset.account === account;
+        row.toggleAttribute("data-off", !on);
+        row.toggleAttribute("inert", !on);
+        shown += on;
+      }
+      rows.style.setProperty("--n", shown);
+      filtered = account !== "all";
+    }
     for (const button of buttons) {
       button.addEventListener("focus", () => {
         if (!stage.hasAttribute("data-inside")) enter("auto");
       });
-      button.addEventListener("click", () => {
-        const show = button.dataset.show;
-        let shown = 0;
-        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
-        for (const row of rows.children) {
-          const on = show === "all" || row.dataset.account === show;
-          row.toggleAttribute("data-off", !on);
-          row.toggleAttribute("inert", !on);
-          shown += on;
-        }
-        rows.style.setProperty("--n", shown);
-      });
+      button.addEventListener("click", () => show(button.dataset.show));
     }
   })();
 </script>
@@ -237,14 +280,27 @@ import { accounts, logins } from "../data/accounts";
     height: var(--h);
     background: var(--color-brand-200);
   }
+  .reel {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
   .rows {
     --edge: 0.625rem;
     --gap: clamp(0.375rem, 0.9svh, 0.625rem);
     display: flex;
-    flex: 1;
     flex-direction: column;
-    min-height: 0;
-    padding: calc(var(--edge) - var(--gap) / 2) var(--edge);
+    height: 100%;
+    /* No space above and below in the keyhole, so the loop has no seam. */
+    padding: calc((var(--edge) - var(--gap) / 2) * var(--q)) var(--edge);
+  }
+  .rows--copy {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+  }
+  .stage[data-inside] .rows--copy {
+    visibility: hidden;
   }
   .row {
     --entry-actions: calc(var(--q) * 3 - 2);
@@ -269,6 +325,7 @@ import { accounts, logins } from "../data/accounts";
     visibility: hidden;
   }
   .bar {
+    position: relative;
     display: flex;
     flex: none;
     align-items: center;
@@ -284,6 +341,7 @@ import { accounts, logins } from "../data/accounts";
   }
   .bar p {
     display: none;
+    text-wrap: balance;
   }
   .chips {
     display: flex;
