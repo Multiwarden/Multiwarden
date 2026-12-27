@@ -9,14 +9,14 @@ const stripes = [2, 0, 3, 1, 2, 0, 3, 1];
 ---
 
 <section class="relative isolate overflow-hidden bg-field text-white">
-  <svg class="absolute top-6 right-[4%] -z-10 hidden h-[150%] md:block" viewBox="179 139 154 271" aria-hidden="true">
+  <svg class="absolute top-6 right-[4%] -z-10 hidden h-[150%] lg:block" viewBox="179 139 154 271" aria-hidden="true">
     <clipPath id="head-keyhole"><path d="M298 280 320 410H192L214 280A77 77 0 1 1 298 280Z"></path></clipPath>
     <g clip-path="url(#head-keyhole)">
       {stripes.map((c, i) => <rect x="179" y={139 + i * 34} width="154" height="34.5" fill={`var(--stripe-${c})`} />)}
     </g>
   </svg>
-  <div class="container-page pt-14 pb-12 sm:pt-20 sm:pb-16">
-    <h1 class="display text-[clamp(3.5rem,11vw,8.5rem)]">{title}</h1>
+  <div class="container-page pt-10 pb-10 sm:pt-20 sm:pb-16">
+    <h1 class="display text-[clamp(3.25rem,11vw,8.5rem)] lg:text-[clamp(3.5rem,9vw,8.5rem)]">{title}</h1>
     <div class="mt-5 max-w-xl text-lg text-pretty text-white"><slot /></div>
   </div>
 </section>

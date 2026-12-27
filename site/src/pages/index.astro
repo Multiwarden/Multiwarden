@@ -39,7 +39,7 @@ const facts = [
   <Keyhole>
     <a
       href="/download/"
-      class="btn bg-white !px-6 !py-3.5 text-base text-ink hover:bg-brand-100"
+      class="btn bg-white !px-6 !py-3.5 text-base text-ink hover:bg-brand-100 max-sm:w-full"
       data-download-cta
       data-store={chromeStore?.url}
       data-available={platformRows
@@ -50,7 +50,8 @@ const facts = [
       <span>Download</span>
       <ArrowRight class="size-4" />
     </a>
-    <a href={github.org} class="btn !px-6 !py-3.5 text-base text-white ring-2 ring-white/50 ring-inset hover:ring-white">Source</a>
+    <!-- On phones the header's GitHub button does this. -->
+    <a href={github.org} class="btn max-sm:hidden [@media(max-height:30rem)]:hidden !px-6 !py-3.5 text-base text-white ring-2 ring-white/50 ring-inset hover:ring-white">Source</a>
   </Keyhole>
 
   <!-- The real extension UI -->
