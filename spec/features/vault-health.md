@@ -29,6 +29,9 @@ Below the passwords, **Clean-up** lists duplicate logins ([vault-tidy](vault-tid
 7. With [Hide Premium notices](hide-premium-notices.md) on, no Premium upgrade row is shown in
    the reports.
 8. No other checks are added, such as old passwords or logins without two-step login.
+9. Health has the same icon on every platform: Bitwarden's heart with a pulse line, from the
+   extension's Health tab. In its lists exposed is an error icon, weak a warning, reused circling
+   arrows and duplicates a copy icon.
 
 ## Platform notes
 

@@ -22,6 +22,7 @@ running.
 3. An About section shows the Multiwarden version, the Bitwarden version it is based on, and
    links to release notes, the source and "Report an issue".
 4. Defaults are the same on every platform.
+5. Its entry in Settings has the Multiwarden icon in one colour, where Settings entries have icons.
 
 ## Platform notes
 

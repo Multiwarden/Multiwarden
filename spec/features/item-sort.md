@@ -12,6 +12,7 @@ The vault list can be sorted by name, last edited, created or last used, instead
    used (most recent first). Items never used go last.
 2. The choice is remembered on the device, for every account.
 3. Favorites keep their own section; sorting applies within each section.
+4. The sort button is an up arrow next to a down arrow on every platform.
 
 ## Platform notes
 
