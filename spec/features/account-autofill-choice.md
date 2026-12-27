@@ -24,3 +24,17 @@ its items stay in the vault and in search.
 Settings → Multiwarden → Accounts, then the account. In the popup, the choice applies to the
 suggestions of the Combined view; a single account's own vault still lists its matches
 ([clients#58](https://github.com/multiwarden/clients/pull/58)).
+
+### Desktop
+
+Doesn't apply: the desktop app doesn't fill in websites.
+
+### Android
+
+Applies to autofill and to Credential Manager, for passwords and passkeys
+([android#45](https://github.com/multiwarden/android/pull/45)).
+
+### iOS
+
+Applies to the AutoFill list and to the suggestions above the keyboard
+([ios#23](https://github.com/multiwarden/ios/pull/23)).

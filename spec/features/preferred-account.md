@@ -21,3 +21,17 @@ On each website, items from the account they last used there come first.
 
 `apps/browser/src/autofill/multiwarden/preferred-account.ts`
 ([clients#58](https://github.com/multiwarden/clients/pull/58)).
+
+### Desktop
+
+Doesn't apply: the desktop app doesn't fill in websites.
+
+### Android
+
+Per website or app, for logins only. Android itself decides the order in Credential Manager
+([android#45](https://github.com/multiwarden/android/pull/45)).
+
+### iOS
+
+Orders the accounts in the AutoFill list. iOS itself decides the order of the suggestions above the
+keyboard ([ios#23](https://github.com/multiwarden/ios/pull/23)).

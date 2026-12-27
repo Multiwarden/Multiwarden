@@ -22,3 +22,18 @@ A name of their own for each account, such as "Work", instead of its email addre
 Settings → Multiwarden → Accounts, then the account. Rules in
 `libs/common/src/multiwarden/account-options.ts`
 ([clients#58](https://github.com/multiwarden/clients/pull/58)).
+
+### Desktop
+
+Settings → Multiwarden → Accounts, then the account. The account switcher shows the name too
+([clients#61](https://github.com/multiwarden/clients/pull/61)).
+
+### Android
+
+Settings → Multiwarden, then the account. The unlock screen keeps the email address
+([android#45](https://github.com/multiwarden/android/pull/45)).
+
+### iOS
+
+Settings → Multiwarden has a field for each account. The unlock screen and the owner of a personal
+item keep the email address ([ios#23](https://github.com/multiwarden/ios/pull/23)).
