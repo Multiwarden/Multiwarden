@@ -54,4 +54,5 @@ Bitwarden's desktop app has no vault health reports. The passwords are checked w
 
 ### iOS
 
-Settings → Health, as on Android.
+Settings → Health, as on Android
+([ios#21](https://github.com/multiwarden/ios/pull/21)).
