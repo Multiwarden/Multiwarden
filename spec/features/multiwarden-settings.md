@@ -9,9 +9,13 @@ running.
 
 ## Rules
 
-1. Settings are the same for every account (device-wide), not per account.
+1. Settings are the same for every account (device-wide), not per account. The exceptions are an
+   account's own name and autofill choice, which open from the list of accounts.
 2. The page lists, where the platform has the feature:
+   - Each account — [`account-names`](account-names.md),
+     [`account-autofill-choice`](account-autofill-choice.md)
    - Remember the save account per site (on) — [`save-account-picker`](save-account-picker.md)
+   - Suggest the last used account first (on) — [`preferred-account`](preferred-account.md)
    - Autofill on page load account (Remembered) — [`page-load-account`](page-load-account.md)
    - Hide Premium notices (off) — [`hide-premium-notices`](hide-premium-notices.md)
    - Compact layout (off) — [`compact-layout`](compact-layout.md)
