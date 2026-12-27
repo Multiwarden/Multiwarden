@@ -99,10 +99,10 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
           }
         </ul>
 
-        <div class="ml-auto flex items-center gap-1.5">
+        <div class="ml-auto flex items-center gap-1.5 max-md:-mr-3 max-md:gap-0">
           <a
             href={github.org}
-            class="grid size-9 place-items-center rounded-full transition hover:bg-white/15"
+            class="grid size-9 max-md:size-11 place-items-center rounded-full transition hover:bg-white/15"
             aria-label="Multiwarden on GitHub"
           >
             <GitHubMark class="size-[18px]" />
@@ -110,7 +110,7 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
           <button
             type="button"
             data-theme-toggle
-            class="grid size-9 place-items-center rounded-full transition hover:bg-white/15"
+            class="grid size-9 max-md:size-11 place-items-center rounded-full transition hover:bg-white/15"
             aria-label="Switch between light and dark mode"
           >
             <Sun class="hidden size-[18px] dark:block" />
@@ -118,22 +118,22 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
           </button>
           <a href="/download/" class="btn ml-2 hidden bg-white !py-2 text-ink hover:bg-brand-100 sm:inline-flex">Download</a>
 
-          <details class="group relative md:hidden">
+          <details class="group relative md:hidden" data-menu>
             <summary
-              class="grid size-9 cursor-pointer list-none place-items-center rounded-full hover:bg-white/15 [&::-webkit-details-marker]:hidden"
+              class="grid size-9 max-md:size-11 cursor-pointer list-none place-items-center rounded-full hover:bg-white/15 [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
             >
               <Menu class="size-5" />
             </summary>
             <ul
-              class="card absolute top-12 right-0 w-48 !bg-white p-2 text-sm text-ink shadow-xl dark:text-white dark:!bg-zinc-900"
+              class="card absolute top-12 right-0 w-56 !bg-white p-2 text-base text-ink shadow-xl dark:text-white dark:!bg-zinc-900"
             >
               {
                 nav.map((item) => (
                   <li>
                     <a
                       href={item.href}
-                      class="block rounded-lg px-3 py-2 hover:bg-zinc-100 dark:hover:bg-white/10"
+                      class="block rounded-lg px-3 py-3 hover:bg-zinc-100 dark:hover:bg-white/10"
                     >
                       {item.label}
                     </a>
@@ -188,6 +188,11 @@ const isActive = (href: string) => !href.startsWith("/#") && path.startsWith(hre
     </footer>
 
     <script is:inline>
+      // The phone menu closes after a choice, or a tap anywhere else.
+      const menu = document.querySelector("[data-menu]");
+      document.addEventListener("click", (e) => {
+        if (menu.open && !e.target.closest("[data-menu] summary")) menu.open = false;
+      });
       document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
         const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
         window.setTheme(next);

@@ -6,8 +6,8 @@
 // Pure HTML and CSS: the menu opens, the second login is picked, and the form is filled, on a loop.
 
 const items = [
-  { name: "Acme Cloud · michiel@example.com", username: "michiel" },
-  { name: "Acme Cloud · michiel@example.org", username: "michiel-work" },
+  { name: "Acme · michiel@example.com", username: "michiel" },
+  { name: "Acme · michiel@example.org", username: "michiel-work" },
 ];
 ---
 
@@ -26,7 +26,7 @@ const items = [
     </div>
 
     <div class="page">
-      <p class="page-title">Sign in to Acme Cloud</p>
+      <p class="page-title">Sign in to Acme</p>
 
       <label>Email</label>
       <div class="field field--focus">
@@ -67,6 +67,7 @@ const items = [
             }
           </ul>
         </div>
+        <span class="finger"></span>
         <svg class="pointer" viewBox="0 0 24 24" width="22" height="22">
           <path
             d="M5 3l14 8-6.5 1.5L9.5 19z"
@@ -273,6 +274,46 @@ const items = [
     filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
   }
 
+  /* On a touch screen, a finger instead of the mouse. */
+  .finger {
+    display: none;
+    position: absolute;
+    top: 4.7rem;
+    left: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: -1.125rem;
+    border-radius: 99px;
+    background: rgb(94 95 235 / 0.35);
+    opacity: 0;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .pointer {
+      display: none;
+    }
+    .finger {
+      display: block;
+    }
+  }
+  /* Room for the whole address on phones. */
+  @media (max-width: 30rem) {
+    .page {
+      padding: 1.25rem 1rem 1.5rem;
+    }
+    .cipher-name {
+      font-size: 14px;
+    }
+    .cipher-subtitle {
+      font-size: 13px;
+    }
+    .cipher-icon {
+      margin-right: 6px;
+    }
+    .view {
+      width: 32px;
+    }
+  }
+
   /* One 9 s loop: menu opens, the second login is picked, the form fills, then it resets. */
   @media (prefers-reduced-motion: no-preference) {
     .mw-inline-menu {
@@ -283,6 +324,9 @@ const items = [
     }
     .pointer {
       animation: pointer 9s infinite;
+    }
+    .finger {
+      animation: finger 9s infinite;
     }
     .value {
       animation: value 9s infinite;
@@ -356,6 +400,23 @@ const items = [
     100% {
       opacity: 0;
       transform: translate(-6rem, 0);
+    }
+  }
+  @keyframes finger {
+    0%,
+    36% {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+    40%,
+    44% {
+      opacity: 1;
+      transform: none;
+    }
+    49%,
+    100% {
+      opacity: 0;
+      transform: scale(1.4);
     }
   }
   @keyframes value {

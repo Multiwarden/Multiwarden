@@ -58,7 +58,7 @@ const sections = platforms.map((p) => {
                   {p.release && (
                     <a
                       href={p.release.url}
-                      class="mt-0.5 block text-xs text-zinc-400 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white"
+                      class="mt-0.5 block text-xs max-sm:py-1.5 text-zinc-400 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white"
                     >
                       Version {p.release.version} · {formatDate(p.release.date)}
                     </a>
@@ -67,9 +67,9 @@ const sections = platforms.map((p) => {
               </div>
 
               {p.release ? (
-                <div class="flex flex-wrap items-center gap-3 sm:justify-end">
+                <div class="grid gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:justify-end">
                   {p.stores.map((s) => (
-                    <a href={s.url} class="btn btn-primary" data-store-for={s.for?.join(" ")}>
+                    <a href={s.url} class="btn btn-primary max-sm:py-3.5" data-store-for={s.for?.join(" ")}>
                       {s.icon && <StoreIcon id={s.icon} class="size-4" />}
                       {s.label}
                       <ArrowUpRight class="size-4 opacity-70" />
@@ -78,7 +78,7 @@ const sections = platforms.map((p) => {
                   {p.primary && (
                     <a
                       href={p.primary.url}
-                      class:list={["btn", p.stores.length > 0 ? "btn-secondary" : "btn-primary"]}
+                      class:list={["btn max-sm:py-3.5", p.stores.length > 0 ? "btn-secondary" : "btn-primary"]}
                       data-primary
                     >
                       <Download class="size-4" />
@@ -91,7 +91,7 @@ const sections = platforms.map((p) => {
               ) : (
                 <a
                   href={p.repo ? `https://github.com/${p.repo}` : github.org}
-                  class="btn btn-secondary self-start sm:shrink-0 sm:self-auto"
+                  class="btn btn-secondary sm:shrink-0 sm:self-auto"
                 >
                   <GitHubMark class="size-4" /> Follow on GitHub
                 </a>
@@ -116,7 +116,7 @@ const sections = platforms.map((p) => {
                             href={d.url}
                             data-variant={d.variantId}
                             data-button={d.button}
-                            class="group/dl flex items-center justify-between gap-4 rounded-lg px-2 py-2.5 transition hover:bg-zinc-100 sm:px-2.5 dark:hover:bg-white/5"
+                            class="group/dl flex items-center justify-between gap-4 rounded-lg px-2 py-2.5 transition max-sm:py-3 hover:bg-zinc-100 sm:px-2.5 dark:hover:bg-white/5"
                           >
                             <span class="min-w-0">
                               <span class="font-medium text-zinc-900 dark:text-zinc-100">{d.label}</span>
