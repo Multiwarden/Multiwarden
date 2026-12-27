@@ -50,6 +50,16 @@ export const features: Feature[] = [
     notes: { desktop: "duplicates only for now" },
   },
   {
+    name: "Copy and move items between accounts",
+    detail: "With passkeys and attachments, even between two servers.",
+    support: { browser: "soon", android: false, desktop: false, ios: false },
+  },
+  {
+    name: "Your own names for accounts",
+    detail: "Call an account Work instead of its email address.",
+    support: { browser: "soon", android: false, desktop: false, ios: false },
+  },
+  {
     name: "Wildcard site lists",
     detail: "Match every subdomain of a site with one entry.",
     support: { browser: true, android: true, desktop: null, ios: null },
