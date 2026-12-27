@@ -23,6 +23,8 @@ to switch accounts to find an item.
    its own members' accounts, and not for the other accounts in the list.
 7. No account is shown as the active one, and actions on an account never pick one silently:
    "Log out" asks which account, and its confirmation names the account.
+8. There is no limit on the number of accounts (Bitwarden's apps stop at five). The Combined icon
+   shows up to three avatars; the extension shows two and a "+N" when there are more than three.
 
 ## Platform notes
 
