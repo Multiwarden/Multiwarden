@@ -35,4 +35,6 @@ Not applicable: the desktop app has no save prompt.
 
 ### iOS
 
-The save flow of the AutoFill extension, where iOS offers one.
+New logins and passkeys made in the AutoFill extension have "Save to account". Choosing an account
+before saving a passkey shows that account's logins, so that the passkey can be added to one of
+them. The remembered accounts are in `MultiwardenSaveAccounts`, with hashed keys.
