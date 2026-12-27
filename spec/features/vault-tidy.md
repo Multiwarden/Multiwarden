@@ -44,4 +44,5 @@ Settings → Health → Duplicates, with the same rules in `MultiwardenVaultTidy
 
 ### iOS
 
-Settings → Health → Duplicates, with the same rules in `MultiwardenDuplicateGroup.swift`.
+Settings → Health → Duplicates, with the same rules in `MultiwardenDuplicateGroup.swift`
+([ios#21](https://github.com/multiwarden/ios/pull/21)).
