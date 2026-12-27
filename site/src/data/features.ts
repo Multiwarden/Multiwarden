@@ -51,12 +51,12 @@ export const features: Feature[] = [
   {
     name: "Copy and move items between accounts",
     detail: "With passkeys and attachments, even between two servers.",
-    support: { browser: true, android: false, desktop: false, ios: false },
+    support: { browser: true, android: "soon", desktop: "soon", ios: "soon" },
   },
   {
     name: "Your own names for accounts",
     detail: "Call an account Work instead of its email address.",
-    support: { browser: true, android: false, desktop: false, ios: false },
+    support: { browser: true, android: "soon", desktop: "soon", ios: "soon" },
   },
   {
     name: "Wildcard site lists",
