@@ -1,6 +1,6 @@
 ---
 // The opening of the home page: the logo's keyhole, cut out of an indigo field, with the logins
-// of several accounts gliding past behind it. Scrolling moves through the keyhole into the list, where the
+// of several accounts gliding past behind it. A swipe goes through the keyhole into the list, where the
 // buttons show one account at a time.
 //
 // The field and its text are one layer with a `clip-path` hole, so the hole also cuts the text
@@ -12,6 +12,7 @@ import { accounts, logins } from "../data/accounts";
 ---
 
 <section class="stage" data-stage>
+  <div class="stop" aria-hidden="true"></div>
   <div class="view" data-view>
     <div class="vault">
       <div class="reel" data-reel>
@@ -110,6 +111,7 @@ import { accounts, logins } from "../data/accounts";
         s,
         x: slot.offsetLeft + w / 2,
         y: slot.offsetTop + (h - LOGO.height * s) / 2 + (LOGO.y - LOGO.top) * s,
+        range: stage.offsetHeight - view.offsetHeight,
         full: (Math.hypot(v.width, v.height) / 2 / LOGO.r) * 1.05,
       };
       // How far through the hole is wide enough to show the left edge.
@@ -123,11 +125,34 @@ import { accounts, logins } from "../data/accounts";
       }
     }
 
-    function progress() {
-      const distance = (stage.offsetHeight - view.offsetHeight) * 0.75;
+    // Going through takes one small swipe: scrolling down a little plays the whole animation, and
+    // scrolling back up plays it backwards. The view stays in place for `size.range` pixels of
+    // scrolling, and a longer swipe stops at the end of those, so it can't skip the animation.
+    const PLAY = 1500;
+    let through = false;
+    let played = 0;
+    let furthest = 0;
+    let last = 0;
+    const progress = () => (still.matches ? Number(through) : (1 - Math.cos(Math.PI * played)) / 2);
+    const snap = (on) => {
+      document.documentElement.style.scrollSnapType = on && !still.matches ? "y proximity" : "";
+    };
+    function scrolled() {
       const top = parseFloat(getComputedStyle(view).top) || 0;
-      const p = Math.min(1, Math.max(0, (top - stage.getBoundingClientRect().top) / distance));
-      return still.matches ? Math.round(p) : p;
+      const at = Math.max(0, top - stage.getBoundingClientRect().top);
+      // `furthest` is how far the visitor went in the direction the animation plays.
+      furthest = through ? Math.max(furthest, at) : Math.min(furthest, at);
+      if (!through && at - furthest > 8) {
+        through = true;
+        furthest = at;
+      } else if (through && (at < 2 || (furthest - at > 24 && at < size.range * 0.6))) {
+        through = false;
+        furthest = at;
+      }
+      // A jump, such as a reload further down the page, doesn't play.
+      if (at - last > size.h * 0.5 || at > size.range + size.h * 0.5) played = Number(through);
+      last = at;
+      queue();
     }
 
     // The entries glide past the keyhole in a loop, with copies of the list below the list. `turn`
@@ -154,18 +179,27 @@ import { accounts, logins } from "../data/accounts";
       const side = look * innerWidth * 0.07 * (1 - settled);
       reel.style.transform = p === 1 ? "" : `translate(${side.toFixed(1)}px, ${(-at * 100).toFixed(3)}%)`;
     }
+    // Runs while anything moves: always in front of the keyhole, never once inside.
     let before;
-    function glide(now) {
-      const p = progress();
-      if (still.matches || p === 1) {
+    function move(now) {
+      const goal = Number(through);
+      if (still.matches || (played === 1 && through)) {
         before = undefined;
         return;
       }
-      // Stands still from p 0.1 on. A long gap, such as a hidden tab, counts as one frame.
-      if (before !== undefined) turn = (turn + (Math.min(now - before, 50) / LOOP) * Math.max(0, 1 - p / 0.1)) % 1;
+      // A long gap, such as a hidden tab, counts as one frame.
+      const passed = before === undefined ? 0 : Math.min(now - before, 50);
       before = now;
-      place(p);
-      requestAnimationFrame(glide);
+      // The entries stand still from p 0.1 on.
+      turn = (turn + (passed / LOOP) * Math.max(0, 1 - progress() / 0.1)) % 1;
+      if (played === goal) {
+        place(progress());
+      } else {
+        const step = passed / PLAY;
+        played = through ? Math.min(1, played + step) : Math.max(0, played - step);
+        draw();
+      }
+      requestAnimationFrame(move);
     }
 
     function draw() {
@@ -185,15 +219,17 @@ import { accounts, logins } from "../data/accounts";
       // The edge covers the left of the hole, so the middle of what you see is half its depth over.
       set(view, "--middle", `${(s * 3.5).toFixed(1)}px`);
       // Once the hole is wide enough to show the left edge, the entries and the bar move into place
-      // by CSS transition. Tying that to the scroll as well would restyle every entry on every frame.
+      // by CSS transition. Drawing that here as well would restyle every entry on every frame.
       stage.toggleAttribute("data-open", p > size.opens);
       stage.toggleAttribute("data-inside", p > 0.95);
       // The keyhole always shows every account.
       if (filtered && p < 0.9) show("all");
       place(p);
-      if (before === undefined && p < 1 && !still.matches) {
+      // Free scrolling again once inside.
+      snap(p < 1);
+      if (before === undefined && !(p === 1 && through) && !still.matches) {
         before = performance.now();
-        requestAnimationFrame(glide);
+        requestAnimationFrame(move);
       }
     }
     const queue = () => {
@@ -205,8 +241,9 @@ import { accounts, logins } from "../data/accounts";
     stage.classList.add("is-live");
     if (short.matches) show("all");
     measure();
+    scrolled();
     draw();
-    addEventListener("scroll", queue, { passive: true });
+    addEventListener("scroll", scrolled, { passive: true });
     new ResizeObserver(() => {
       measure();
       queue();
@@ -237,11 +274,11 @@ import { accounts, logins } from "../data/accounts";
     });
 
     const enter = (behavior) => {
-      const end = stage.offsetTop + (stage.offsetHeight - view.offsetHeight) * 0.85 - parseFloat(getComputedStyle(view).top);
+      const end = stage.offsetTop + size.range - parseFloat(getComputedStyle(view).top);
       scrollTo({ top: end, behavior });
     };
     reel.addEventListener("click", () => {
-      if (!stage.hasAttribute("data-inside")) enter(still.matches ? "auto" : "smooth");
+      if (!stage.hasAttribute("data-inside")) enter(still.matches ? "instant" : "smooth");
     });
 
     function show(account) {
@@ -261,7 +298,7 @@ import { accounts, logins } from "../data/accounts";
     short.addEventListener("change", () => show("all"));
     for (const button of buttons) {
       button.addEventListener("focus", () => {
-        if (!stage.hasAttribute("data-inside")) enter("auto");
+        if (!stage.hasAttribute("data-inside")) enter("instant");
       });
       button.addEventListener("click", () => show(button.dataset.show));
     }
@@ -291,7 +328,18 @@ import { accounts, logins } from "../data/accounts";
     --side: var(--color-brand-500);
   }
   .stage.is-live {
-    height: calc(var(--h) * 1.8);
+    position: relative;
+    height: calc(var(--h) * 1.7);
+  }
+  /* Where a swipe through the keyhole stops */
+  .is-live .stop {
+    position: absolute;
+    top: calc(var(--h) * 0.7);
+    height: 1px;
+    width: 100%;
+    scroll-margin-top: var(--head);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
   .stage.is-live:not([data-open]) {
     --q: 0;
@@ -300,7 +348,8 @@ import { accounts, logins } from "../data/accounts";
     position: relative;
     display: flex;
     flex-direction: column-reverse;
-    overflow: hidden;
+    /* Not hidden: focusing a button in the bar below would scroll the view. */
+    overflow: clip;
     container-type: inline-size;
   }
   .is-live .view {
