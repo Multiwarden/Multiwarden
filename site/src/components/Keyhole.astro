@@ -13,6 +13,28 @@ import { accounts, logins } from "../data/accounts";
 
 <section class="stage" data-stage>
   <div class="stop" aria-hidden="true"></div>
+  <div class="bar">
+    <p>Every account you unlock, in one list. Or one at a time.</p>
+    <div class="chips" role="group" aria-label="Show logins from">
+      <button type="button" data-show="all" aria-pressed="true">
+        <span class="chip-avatars">
+          {accounts.slice(0, 2).map((a) => <AccountAvatar account={a} />)}
+        </span>
+        Combined
+      </button>
+      {
+        accounts.map((a) => (
+          <button type="button" data-show={a.id} aria-pressed="false">
+            <span class="chip-avatars">
+              <AccountAvatar account={a} />
+            </span>
+            {a.name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
   <div class="view" data-view>
     <div class="vault">
       <div class="reel" data-reel>
@@ -25,27 +47,6 @@ import { accounts, logins } from "../data/accounts";
             ))
           }
         </ul>
-      </div>
-      <div class="bar">
-        <p>Every account you unlock, in one list. Or one at a time.</p>
-        <div class="chips" role="group" aria-label="Show logins from">
-          <button type="button" data-show="all" aria-pressed="true">
-            <span class="chip-avatars">
-              {accounts.slice(0, 2).map((a) => <AccountAvatar account={a} />)}
-            </span>
-            Combined
-          </button>
-          {
-            accounts.map((a) => (
-              <button type="button" data-show={a.id} aria-pressed="false">
-                <span class="chip-avatars">
-                  <AccountAvatar account={a} />
-                </span>
-                {a.name}
-              </button>
-            ))
-          }
-        </div>
       </div>
     </div>
 
@@ -161,8 +162,8 @@ import { accounts, logins } from "../data/accounts";
     const LOOP = 32_000;
     let turn = 0;
     let look = 0;
-    // The second copy only fills the space where the bar comes, at the end of a turn.
-    const copies = [1, 2].map((nr) => {
+    // The copy above the list only fills the space where the bar comes.
+    const copies = [1, -1].map((nr) => {
       const copy = rows.cloneNode(true);
       copy.removeAttribute("data-rows");
       copy.setAttribute("aria-hidden", "true");
@@ -218,8 +219,8 @@ import { accounts, logins } from "../data/accounts";
       front.toggleAttribute("data-faded", p > 1 / 3);
       // The edge covers the left of the hole, so the middle of what you see is half its depth over.
       set(view, "--middle", `${(s * 3.5).toFixed(1)}px`);
-      // Once the hole is wide enough to show the left edge, the entries and the bar move into place
-      // by CSS transition. Drawing that here as well would restyle every entry on every frame.
+      // Once the hole is wide enough to show the left edge, the entries move into place by CSS
+      // transition. Drawing that here as well would restyle every entry on every frame.
       stage.toggleAttribute("data-open", p > size.opens);
       stage.toggleAttribute("data-inside", p > 0.95);
       // The keyhole always shows every account.
@@ -329,7 +330,14 @@ import { accounts, logins } from "../data/accounts";
   }
   .stage.is-live {
     position: relative;
+    display: grid;
+    grid-template: 100% / 100%;
+    align-items: start;
     height: calc(var(--h) * 1.7);
+  }
+  /* On top of each other, so the bar sticks until the end of the list. */
+  .is-live :is(.bar, .view) {
+    grid-area: 1 / 1;
   }
   /* Where a swipe through the keyhole stops */
   .is-live .stop {
@@ -348,7 +356,6 @@ import { accounts, logins } from "../data/accounts";
     position: relative;
     display: flex;
     flex-direction: column-reverse;
-    /* Not hidden: focusing a button in the bar below would scroll the view. */
     overflow: clip;
     container-type: inline-size;
   }
@@ -371,6 +378,7 @@ import { accounts, logins } from "../data/accounts";
     display: flex;
     flex-direction: column;
     height: var(--h);
+    padding-top: var(--bar);
     background: var(--behind);
   }
   .reel {
@@ -393,9 +401,6 @@ import { accounts, logins } from "../data/accounts";
   .rows--copy {
     position: absolute;
     width: 100%;
-  }
-  .rows--copy + .rows--copy > :nth-child(n + 3) {
-    visibility: hidden;
   }
   .stage[data-inside] .rows--copy {
     visibility: hidden;
@@ -447,23 +452,29 @@ import { accounts, logins } from "../data/accounts";
       --largest: 4.6cqw;
     }
   }
+  /* Sticks below the page's header while the list scrolls under it. It comes out from behind the
+     header at the end of the way in. Without JavaScript it has nothing to do. */
   .bar {
-    position: relative;
+    display: none;
+  }
+  .is-live .bar {
+    position: sticky;
+    top: var(--head);
+    z-index: 1;
     display: flex;
-    flex: none;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     height: var(--bar);
     padding-inline: var(--gutter);
     background: var(--color-ink);
-    /* Stays above the bottom of the screen when the address bar comes back. */
-    box-shadow: 0 var(--address-bar) var(--color-ink);
-    /* Below the screen while looking through the keyhole. */
-    transform: translateY(calc(100dvh - 100lvh + (1 - var(--q)) * var(--bar)));
-    transition: transform 0.4s var(--ease-out-expo);
     color: #fff;
     font-weight: 500;
+    transform: translateY(-100%);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .stage[data-inside] .bar {
+    transform: none;
   }
   .bar p {
     display: none;
@@ -644,7 +655,7 @@ import { accounts, logins } from "../data/accounts";
   }
   @media (prefers-reduced-motion: reduce) {
     .row,
-    .bar {
+    .is-live .bar {
       transition: none;
     }
   }
