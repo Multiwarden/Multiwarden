@@ -15,7 +15,6 @@ running.
    - Autofill on page load account (Remembered) — [`page-load-account`](page-load-account.md)
    - Hide Premium notices (off) — [`hide-premium-notices`](hide-premium-notices.md)
    - Compact layout (off) — [`compact-layout`](compact-layout.md)
-   - Tidy up vault (a link to the page) — [`vault-tidy`](vault-tidy.md)
 3. An About section shows the Multiwarden version, the Bitwarden version it is based on, and
    links to release notes, the source and "Report an issue".
 4. Defaults are the same on every platform.
@@ -29,7 +28,7 @@ running.
 ### Android
 
 A **Multiwarden** row below About in Settings (after login), with the save account
-and Hide Premium notices options, Tidy up vault and the About section
+and Hide Premium notices options and the About section
 ([android#23](https://github.com/multiwarden/android/pull/23)). Page-load and compact layout
 options don't apply to the Android app.
 

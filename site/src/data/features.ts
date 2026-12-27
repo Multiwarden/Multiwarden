@@ -43,9 +43,11 @@ export const features: Feature[] = [
     support: { browser: true, android: true, desktop: true, ios: false },
   },
   {
-    name: "Tidy up vault",
-    detail: "Find and merge duplicate logins across accounts.",
-    support: { browser: true, android: "soon", desktop: true, ios: false },
+    name: "Health and clean-up",
+    detail:
+      "Find weak, reused and exposed passwords, and merge duplicate logins.",
+    support: { browser: true, android: "soon", desktop: true, ios: "soon" },
+    notes: { desktop: "duplicates only for now" },
   },
   {
     name: "Wildcard site lists",
