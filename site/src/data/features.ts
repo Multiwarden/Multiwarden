@@ -30,12 +30,12 @@ export const features: Feature[] = [
   {
     name: "Choose the account when saving",
     detail: "Pick where a new login goes; Multiwarden remembers it per site.",
-    support: { browser: true, android: "soon", desktop: null, ios: false },
+    support: { browser: true, android: true, desktop: null, ios: false },
   },
   {
     name: "Passkeys from every account",
     detail: "Sign in with a passkey from any unlocked account.",
-    support: { browser: true, android: "soon", desktop: false, ios: false },
+    support: { browser: true, android: true, desktop: false, ios: false },
   },
   {
     name: "Verification codes from the right account",
@@ -46,18 +46,17 @@ export const features: Feature[] = [
     name: "Health and clean-up",
     detail:
       "Find weak, reused and exposed passwords, and merge duplicate logins.",
-    support: { browser: true, android: "soon", desktop: true, ios: "soon" },
-    notes: { desktop: "duplicates only for now" },
+    support: { browser: true, android: true, desktop: true, ios: "soon" },
   },
   {
     name: "Copy and move items between accounts",
     detail: "With passkeys and attachments, even between two servers.",
-    support: { browser: "soon", android: false, desktop: false, ios: false },
+    support: { browser: true, android: false, desktop: false, ios: false },
   },
   {
     name: "Your own names for accounts",
     detail: "Call an account Work instead of its email address.",
-    support: { browser: "soon", android: false, desktop: false, ios: false },
+    support: { browser: true, android: false, desktop: false, ios: false },
   },
   {
     name: "Wildcard site lists",
