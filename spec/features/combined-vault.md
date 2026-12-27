@@ -21,8 +21,10 @@ to switch accounts to find an item.
    user change it.
 6. An organization's policy that hides an item type (cards, for example) counts for the items of
    its own members' accounts, and not for the other accounts in the list.
-7. No account is shown as the active one, and actions on an account never pick one silently:
-   "Log out" asks which account, and its confirmation names the account.
+7. No account is shown as the active one: each is only "unlocked" or "locked", in an order that
+   doesn't follow the item used last, and only Combined has the check mark. Actions on an
+   account never pick one silently: "Log out" is about an account the user chose, and its
+   confirmation names the account.
 8. There is no limit on the number of accounts (Bitwarden's apps stop at five). The Combined icon
    shows up to three avatars; the extension shows two and a "+N" when there are more than three.
 
@@ -50,6 +52,7 @@ deletes in its own account, and a new item or Send asks which account it goes in
 
 Same shared core; `DesktopMultiwardenPlatform` and the desktop hooks in
 `apps/desktop/src/multiwarden/` ([clients#25](https://github.com/multiwarden/clients/pull/25)).
-"Combined" is in the account switcher. The filters list every unlocked account's folders,
+"Combined" is in the account switcher; while it is on, the button that opens the switcher shows
+the Combined icon (two circles when the side menu is collapsed). The filters list every unlocked account's folders,
 organizations and collections. Bulk actions run in each item's own account; adding to a folder or
 collection needs items of one account.
