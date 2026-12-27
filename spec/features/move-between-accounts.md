@@ -27,3 +27,20 @@ servers too.
 
 `libs/angular/src/multiwarden/transfer/`
 ([clients#58](https://github.com/multiwarden/clients/pull/58)).
+
+### Desktop
+
+The same code as the extension, in the item's menu in the list
+([clients#61](https://github.com/multiwarden/clients/pull/61)).
+
+### Android
+
+In the menu of the item's own screen, which already asks for the master password (rule 7),
+`multiwarden/MultiwardenTransfer.kt`
+([android#45](https://github.com/multiwarden/android/pull/45)).
+
+### iOS
+
+In the menu of the item's own screen, which already asks for the master password (rule 7),
+`MultiwardenTransfer.swift`
+([ios#23](https://github.com/multiwarden/ios/pull/23)).
