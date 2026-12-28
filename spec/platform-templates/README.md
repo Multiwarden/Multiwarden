@@ -1,7 +1,7 @@
 # Files for the platform repositories
 
-Copy these into each platform repository (multiwarden/clients, multiwarden/android, and later
-iOS) so its issues and pull requests follow [the process](../process.md).
+Copy these into each platform repository (multiwarden/clients, multiwarden/android and
+multiwarden/ios) so its issues and pull requests follow [the process](../process.md).
 
 | File here               | Copy to                                    |
 | ----------------------- | ------------------------------------------ |
