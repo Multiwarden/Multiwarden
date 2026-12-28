@@ -21,12 +21,26 @@ to switch accounts to find an item.
    user change it.
 6. An organization's policy that hides an item type (cards, for example) counts for the items of
    its own members' accounts, and not for the other accounts in the list.
-7. No account is shown as the active one: each is only "unlocked" or "locked", in an order that
-   doesn't follow the item used last, and only Combined has the check mark. Actions on an
-   account never pick one silently: "Log out" is about an account the user chose, and its
-   confirmation names the account.
+7. In Combined no account is the chosen one, only Combined is. Actions on an account never pick
+   one silently: "Log out" is about an account the user chose, and its confirmation names the
+   account.
 8. There is no limit on the number of accounts (Bitwarden's apps stop at five). The Combined icon
    shows up to three avatars; the extension shows two and a "+N" when there are more than three.
+
+### Choosing an account
+
+The account switcher and every other list of accounts look the same on every platform, also
+outside Combined:
+
+1. Every account is always listed, in an order that doesn't follow the active account, with
+   Combined on top. The chosen one is never left out or moved.
+2. Only the chosen row (an account or Combined) has a coloured background, with a check mark at
+   its end. Nothing else is ever shown in that place.
+3. "Unlocked", "Locked" or "Logged out" is text below the account's name, also for the chosen
+   account, and only an account that isn't unlocked has a small lock before it.
+4. "Copy or move to account" says which account the item is in now.
+
+A platform's own menu or list of radio buttons is fine for a choice in a form, in the same order.
 
 ## Platform notes
 
