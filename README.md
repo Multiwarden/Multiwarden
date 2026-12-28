@@ -8,27 +8,61 @@
 
 <p align="center">
   <a href="https://multiwarden.com">Website</a> ·
-  <a href="https://chromewebstore.google.com/detail/multiwarden-multi-account/cdigmfigoadangkckfadcmhabplleakc">Chrome Web Store</a> ·
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.multiwarden.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmultiwarden%2Fandroid%22%2C%22author%22%3A%22Multiwarden%22%2C%22name%22%3A%22Multiwarden%22%7D">Android (Obtainium)</a> ·
-  <a href="https://github.com/multiwarden/clients/releases">Releases</a> ·
-  <a href="https://github.com/multiwarden/clients">Browser extension</a>
+  <a href="https://multiwarden.com/download/">Download</a> ·
+  <a href="https://multiwarden.com/releases/">Releases</a> ·
+  <a href="spec/parity.md">Features per platform</a>
 </p>
 
 ---
 
-Multiwarden is an unofficial fork of the Bitwarden apps in which every unlocked account takes
-part in autofill, saving and passkeys, instead of only the active one.
+Multiwarden is an unofficial fork of the Bitwarden apps for people with more than one account.
+Bitwarden's apps work with one account at a time; in Multiwarden every unlocked account takes part.
+It is available as a browser extension, an Android app and a desktop app, with an iOS app in
+testing.
 
-This repository holds the project's website and brand material. The apps live in their own
-repositories.
+> [!NOTE]
+> Multiwarden is experimental. It is not audited and not supported by Bitwarden.
+
+This repository holds the website, the brand material and the feature spec. The apps live in their
+own [repositories](#repositories).
+
+## What it does
+
+- **Autofill from every account.** Suggestions come from all unlocked vaults, each labelled with its
+  account. You can leave an account out, and the one you last used on a site comes first.
+- **Combined vault.** Every account's items in one list, or switch to a single vault.
+- **Choose where to save.** Pick the account for a new login; Multiwarden remembers it per site.
+- **Passkeys and verification codes.** Both come from the account they belong to, without switching.
+- **Health.** Finds exposed, weak and reused passwords in every account, and merges duplicate logins.
+- **Copy and move items** between accounts, even between two servers.
+- **Your own account names**, such as Work instead of an email address.
+- **Installs next to Bitwarden**, with its own data.
+
+Autofill and passkeys are not in the desktop app yet. The [feature parity table](spec/parity.md)
+lists what works on which platform and since which version.
+
+## Get Multiwarden
+
+| Platform                               | Where to get it                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chrome, Edge, Opera, Brave and Vivaldi | [Chrome Web Store](https://chromewebstore.google.com/detail/multiwarden-multi-account/cdigmfigoadangkckfadcmhabplleakc)                                                                                                                                                                                                                                                       |
+| Firefox                                | [Download](https://multiwarden.com/download/); a temporary add-on, which Firefox removes when it restarts                                                                                                                                                                                                                                                                     |
+| Safari                                 | [Download](https://multiwarden.com/download/); an unsigned test build for macOS                                                                                                                                                                                                                                                                                               |
+| Android                                | [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.multiwarden.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmultiwarden%2Fandroid%22%2C%22author%22%3A%22Multiwarden%22%2C%22name%22%3A%22Multiwarden%22%7D), [F-Droid repository](#f-droid-repository) or [APK](https://github.com/multiwarden/android/releases/latest) |
+| Windows, macOS and Linux               | [Download](https://multiwarden.com/download/); not signed yet, so Windows and macOS ask for confirmation the first time                                                                                                                                                                                                                                                       |
+| iPhone and iPad                        | [Unsigned test builds](https://github.com/multiwarden/ios/releases) for sideloading; not in the App Store or TestFlight                                                                                                                                                                                                                                                       |
+
+In a browser, turn off the official Bitwarden extension while you use Multiwarden, so the two don't
+compete for the same fields.
 
 ## Repositories
 
-| Repository                                                            | Contents                                 |
-| --------------------------------------------------------------------- | ---------------------------------------- |
-| [multiwarden/clients](https://github.com/multiwarden/clients)         | The browser extension                    |
-| [multiwarden/android](https://github.com/multiwarden/android)         | The Android app                          |
-| [multiwarden/multiwarden](https://github.com/multiwarden/multiwarden) | The website, logos and store screenshots |
+| Repository                                                            | Contents                                                       |
+| --------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [multiwarden/clients](https://github.com/multiwarden/clients)         | The browser extension and the desktop app                      |
+| [multiwarden/android](https://github.com/multiwarden/android)         | The Android app                                                |
+| [multiwarden/ios](https://github.com/multiwarden/ios)                 | The iOS app                                                    |
+| [multiwarden/multiwarden](https://github.com/multiwarden/multiwarden) | The website, brand material and feature spec (this repository) |
 
 ## In this repository
 
@@ -36,10 +70,10 @@ repositories.
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
 | `site/`                       | The website, an Astro + Tailwind CSS project. Lists every platform's releases from GitHub.   |
 | `logo/`                       | The logo (512 px) and the 128 px store icon.                                                 |
-| `screenshots/`                | Screenshots of the apps, for the website and README.                                         |
-| `store/screenshots/`          | Screenshots for the browser stores and Google Play.                                          |
+| `screenshots/`                | Screenshots of the extension, for the website.                                               |
+| `store/screenshots/`          | Screenshots for the browser stores.                                                          |
 | `.github/workflows/pages.yml` | Builds `site/` and deploys it to GitHub Pages; also rebuilds when releases change.           |
-| `fdroid/`                    | The Multiwarden F-Droid repository, published at `/fdroid/repo` with the site.               |
+| `fdroid/`                     | The Multiwarden F-Droid repository, published at `/fdroid/repo` with the site.               |
 | `spec/`                       | The feature spec every platform builds from, and the [feature parity table](spec/parity.md). |
 
 The extension's own icons are built from `multiwarden/branding/` in
@@ -50,7 +84,7 @@ the website and store listings. When the logo changes there, copy `logo512.png` 
 ## Website
 
 The site is a static [Astro](https://astro.build) project in `site/`, styled with Tailwind CSS.
-It has a homepage, a download page per platform, a combined release timeline, the privacy
+It has a homepage, a download page for every platform, a combined release timeline, the privacy
 policy and the welcome page (`/welcome/`) that the browser extension opens after it is installed.
 
 The design has one idea: the logo's keyhole, with every vault behind it. The colours are the
@@ -90,8 +124,9 @@ Source) and the same domain entered there.
 for people who use F-Droid, Droid-ify or Neo Store. The Pages workflow builds it with
 [fdroidserver](https://gitlab.com/fdroid/fdroidserver) every time it deploys the site
 (`fdroid/build.sh`): it downloads the APKs of the latest
-[multiwarden/android](https://github.com/multiwarden/android/releases) release, takes the
-listing text and icon from that repository's `fastlane/metadata/android/`, and signs the index.
+[multiwarden/android](https://github.com/multiwarden/android/releases) release (one per CPU type;
+F-Droid picks the right one), takes the listing text
+and icon from that repository's `fastlane/metadata/android/`, and signs the index.
 
 Add-repository link (also shown as a QR code on `https://multiwarden.com/fdroid/repo/`):
 
@@ -106,8 +141,8 @@ the keystore backed up, because a new key means everyone has to add the reposito
 
 ## License and trademarks
 
-Multiwarden is licensed under the GNU GPL v3, like the Bitwarden code it is based on. The GPL
-covers the code; under its section 7(e) it does not grant rights to use the Multiwarden name or
+Multiwarden is licensed under the [GNU GPL v3](LICENSE), like the Bitwarden code it is based
+on. The GPL covers the code; under its section 7(e) it does not grant rights to use the Multiwarden name or
 logo to identify other or modified versions.
 
 Contributions, security reports and support questions follow the organization's
