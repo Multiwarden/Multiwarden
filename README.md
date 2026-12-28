@@ -109,7 +109,8 @@ added or changed. An app repository can also update the site straight away by se
 
 Platforms, their repositories, download files and store links are configured in
 `site/src/data/platforms.ts`. When a platform publishes its first GitHub release, it switches
-from "coming soon" to available everywhere on the site. Add store links to its `stores` list once
+from "coming soon" to available everywhere on the site; while it only has pre-releases, it is
+shown as a test build. Add store links to its `stores` list once
 a listing is live. The desktop app is released from multiwarden/clients together with
 the extension; `releaseAsset` tells the two apart, so a release only counts as a desktop release
 when it has desktop installers.

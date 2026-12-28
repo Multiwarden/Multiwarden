@@ -43,7 +43,7 @@ const facts = [
       data-download-cta
       data-store={chromeStore?.url}
       data-available={platformRows
-        .filter((p) => p.release)
+        .filter((p) => p.release && !p.release.prerelease)
         .map((p) => p.id)
         .join(",")}
     >
@@ -99,7 +99,7 @@ const facts = [
               <span class="display text-[clamp(3rem,9vw,8rem)]">{p.name.replace("Browser extension", "Browser")}</span>
               <span class="ml-auto text-right">
                 <span class="hidden sm:block">{p.blurb}</span>
-                <span class="block font-semibold">{p.release ? p.release.version : "In development"}</span>
+                <span class="block font-semibold">{!p.release ? "In development" : p.release.prerelease ? `Test build ${p.release.version}` : p.release.version}</span>
               </span>
               <ArrowRight class="size-7 shrink-0 transition-transform duration-300 group-hover:translate-x-2 sm:size-10" />
             </a>

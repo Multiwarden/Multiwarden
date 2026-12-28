@@ -2,7 +2,7 @@
 //
 // To add a platform: add an entry here. Once its repository publishes a GitHub release whose
 // tag matches `tagPattern`, it shows up as available on every page; until then `status`
-// decides how it is shown ("planned" or "soon").
+// decides how it is shown ("planned" or "soon"). With only pre-releases it is shown as a test build.
 //
 // Store links: fill in `stores` once a listing is live. They are shown above the direct
 // downloads.
@@ -205,7 +205,7 @@ export const platforms: Platform[] = [
     install: [
       "Download the installer for your system and run it. Bitwarden's desktop app can stay installed: Multiwarden keeps its own data.",
       "Windows: the installer is not signed yet, so SmartScreen asks first; choose <em>More info</em> and <em>Run anyway</em>. macOS: the app is not notarized yet, so right-click it and choose <em>Open</em> the first time.",
-      "Sign in to and unlock your accounts. New versions are on this page; the app does not update itself.",
+      "Sign in to and unlock your accounts. The Windows installer and the AppImage update themselves; the other versions tell you when a new one is out.",
     ],
   },
   {
@@ -213,9 +213,29 @@ export const platforms: Platform[] = [
     name: "iOS",
     blurb: "iPhone and iPad",
     status: "soon",
-    roadmap: "In development. Autofill from every account works; no test build yet.",
-    variants: [],
+    repo: "multiwarden/ios",
+    tagPattern: /^v\d/,
+    variants: [
+      {
+        id: "ipa",
+        label: "iPhone and iPad",
+        asset: /^multiwarden-.*-unsigned\.ipa$/,
+        note: "Unsigned, for sideloading",
+        button: "Download IPA",
+      },
+      {
+        id: "simulator",
+        label: "iOS Simulator",
+        asset: /^multiwarden-.*-simulator\.zip$/,
+        note: "For testing on a Mac",
+      },
+    ],
     stores: [],
+    install: [
+      "There is no App Store or TestFlight version yet. These are unsigned test builds, for people who know how to sideload.",
+      'Download the .ipa and install it with a tool that signs apps itself, such as <a class="underline underline-offset-2" href="https://sidestore.io">SideStore</a> or <a class="underline underline-offset-2" href="https://altstore.io">AltStore</a>.',
+      "Features that need Apple’s approval, such as autofill and push notifications, may not work with a free Apple ID.",
+    ],
   },
 ];
 
