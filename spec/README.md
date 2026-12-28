@@ -1,9 +1,9 @@
 # Multiwarden feature spec
 
-Multiwarden is built in separate forks (the browser extension in
+Multiwarden is built in separate forks: the browser extension and the desktop app in
 [multiwarden/clients](https://github.com/multiwarden/clients), the Android app in
-[multiwarden/android](https://github.com/multiwarden/android), and later the desktop app and iOS).
-They share no code, so a feature behaves the same everywhere only if every platform builds it
+[multiwarden/android](https://github.com/multiwarden/android) and the iOS app in
+[multiwarden/ios](https://github.com/multiwarden/ios). The three share no code, so a feature behaves the same everywhere only if every platform builds it
 against the same description. This folder is that description.
 
 | File                                       | Contents                                                                       |
@@ -69,7 +69,7 @@ A feature should read the same on every platform, not only behave the same.
    names it in a comment above its own string resource.
 3. **Translations.** Shared strings are translated once, in multiwarden/clients
    `multiwarden/locales/`. The extension and desktop app merge them in at build time; Android
-   imports them with `multiwarden/scripts/import-translations.mjs`. Platform-only strings are
+   and iOS import them with their `multiwarden/scripts/import-translations.mjs`. Platform-only strings are
    translated in that platform (`multiwarden/locales-desktop/` for the desktop app,
    `values-*/strings_multiwarden.xml` for Android).
 4. **Settings.** Multiwarden's options live on one **Multiwarden** page in Settings, with the
