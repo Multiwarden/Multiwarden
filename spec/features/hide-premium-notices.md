@@ -11,6 +11,9 @@ An option to hide Bitwarden's Premium upgrade badges, banners and spotlights.
 1. Off by default.
 2. Hides upgrade prompts only. Premium features themselves, and messages about what an account
    can or can't do, stay.
+3. "Archive" is not offered for items of accounts without Premium, in Combined by the item's own
+   account. The archive itself is hidden while no account shown has Premium or archived items, so
+   items archived before Premium ended stay reachable and can be unarchived.
 
 ## Platform notes
 
