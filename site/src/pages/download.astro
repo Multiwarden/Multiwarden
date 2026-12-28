@@ -22,7 +22,7 @@ const sections = platforms.map((p) => {
   const os = Object.fromEntries(
     p.variants.filter((v) => v.os && downloads.some((d) => d.variantId === v.id)).map((v) => [v.os, v.id]),
   );
-  return { ...p, release, downloads, primary, os, state: release ? ("available" as const) : p.status };
+  return { ...p, release, downloads, primary, os, state: release ? (release.prerelease ? ("test" as const) : ("available" as const)) : p.status };
 });
 ---
 
