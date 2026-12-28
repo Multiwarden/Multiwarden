@@ -19,7 +19,7 @@ app, so the user can try it without giving up Bitwarden.
 ### Browser extension
 
 Branding is applied to the built extension by `multiwarden/scripts/brand-build.mjs`; Firefox ID
-`multiwarden@mteij.nl`; fixed Chromium ID for unpacked installs.
+`multiwarden@multiwarden.com`; fixed Chromium ID for unpacked installs.
 
 ### Android
 
